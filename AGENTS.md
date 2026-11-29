@@ -49,7 +49,7 @@ The interview asks, per role: the agent, the model ID, the effort, the switch co
 
 1. **Who am I?** Find the row in `SETUP.md` whose agent and model match the ones you are running on — that row's role is your lane. No row matches → you are nobody for task work; stop and say: "`<ROLE>` work runs on `<agent>` + `<model>`. Switch with `<switch command>`." Non-task work — capturing an idea, editing docs, answering a question — runs on any agent.
 2. **Read `TASKS.md`.** If a task of yours is `[~]`, resume it.
-3. **Otherwise take the first `[ ]` task, top to bottom, whose `Needs` are all `[x]`.**
+3. **Otherwise take the first `[ ]` task, top to bottom, whose `Needs` are all `[x]`.** The queue is newest-first, so that is the newest ready task.
 4. **Owner check.** If it is not yours, **stop before touching code**:
    > Next task is `<ID> <title>`, owned by `<ROLE>`. Run it in `<agent>` on `<model>` (`<switch command>`).
 
@@ -72,7 +72,7 @@ A doc in `docs/` is a spec, not a work order.
 - When the user says **execute**, **run**, or **build** a plan:
   1. Check the plan has a `**Grilled:**` date. If not, grill it first.
   2. Check `TASKS.md` has a task for every plan item you'll touch.
-  3. If not, add them — one lane per task, with `Needs` and `Done when` — **before writing code**. A mixed item becomes a BACKEND task plus a UI task.
+  3. If not, add them — one lane per task, with `Needs` and `Done when`, at the top of their phase — **before writing code**. A mixed item becomes a BACKEND task plus a UI task.
   4. Only then run the pre-flight and start.
 
 A plan stays `**Status:** reviewed` until all its tasks are `[x]`; then mark it `done` (and archive it unless it's evergreen).
@@ -81,7 +81,7 @@ A plan stays `**Status:** reviewed` until all its tasks are `[x]`; then mark it 
 
 Done means the task's **Done when** is true (tests pass, flow verified, evidence in the Log). Then, in the same session:
 
-1. `[~]` → `[x]` in `TASKS.md`, append `— done YYYY-MM-DD`.
+1. `[~]` → `[x]` in `TASKS.md`, append `— done YYYY-MM-DD`, and move the row to **Done** at the bottom.
 2. Add one line to the **Log**: `YYYY-MM-DD <ID> <LANE>: <what changed, what the other lane must know>`.
 3. Run Rule 1 again. Yours → continue. Other lane → stop with the handoff message.
 

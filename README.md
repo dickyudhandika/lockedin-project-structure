@@ -125,7 +125,7 @@ Start with `OWNER1` in `TASKS.md`, then `BACKEND1` to scaffold the stack. Every 
 
 - **Setup gate**: the agent confirms who runs each role before it touches anything, and re-asks when a new person inherits the repo.
 - **Lanes**: UI and BACKEND own different files; cross-lane needs go through `docs/4-contract-requests.md`.
-- **One task queue**: `TASKS.md` with status markers `[ ]` `[~]` `[x]` `[!]`, a `Needs` chain, and a Log.
+- **One task queue**: `TASKS.md`, newest first, with status markers `[ ]` `[~]` `[x]` `[!]`, a `Needs` chain, a **Done** archive, and a Log.
 - **Ideas inbox**: `docs/1-ideas/`, owner's words verbatim, captured and never built directly.
 - **Grilled plans**: a plan is `draft` until a grilling session gives it a `Grilled` date.
 - **Skills**: `.claude/skills/` ships `grilling` and `grill-me`; one folder per skill, read by every agent.
@@ -164,7 +164,7 @@ The full text is in [`AGENTS.md`](AGENTS.md).
 | **1 · Pre-flight** | Find your lane, read `TASKS.md`, take the first ready task, stop if it is not yours |
 | **2 · Stay in your lane** | Edit only your lane's files; cross-lane needs become a contract request or a queued task |
 | **3 · Plans are grilled** | A plan becomes tasks, one lane each, before any code |
-| **4 · Flag done** | `[x]`, a dated line in the Log, then run pre-flight again |
+| **4 · Flag done** | `[x]` and move to **Done**, a dated line in the Log, then run pre-flight again |
 | **5 · Ideas are captured** | Into `docs/1-ideas/`, never built directly |
 | **6 · Skills live in one place** | `.claude/skills/<name>/SKILL.md`, nowhere else |
 | **7 · Delegate inside the session** | Use the harness's own delegation; open a new session only when asked |
