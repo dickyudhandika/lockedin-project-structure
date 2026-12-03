@@ -54,7 +54,7 @@ That lands `AGENTS.md`, `CLAUDE.md`, `TASKS.md`, `docs/`, and `.claude/skills/`.
 
 ### 2. Merge agent rules, never replace them
 
-- **`AGENTS.md` already exists** → keep its project facts (stack, commands, conventions) and splice in the template's **Lanes** table, **Rules 0–7**, **Naming**, and status markers. Copy `SETUP.md` and run the setup interview. The rules assume `TASKS.md` and `docs/` exist; copy those first.
+- **`AGENTS.md` already exists** → keep its project facts (stack, commands, conventions) and splice in the template's **Lanes** table, **Rules 0–8**, **Naming**, and status markers. Copy `SETUP.md` and run the setup interview. The rules assume `TASKS.md` and `docs/` exist; copy those first.
 - **Only `CLAUDE.md`, `.cursorrules`, `.github/copilot-instructions.md`, or `GEMINI.md` exist** → make `AGENTS.md` canonical and reduce the others to pointers (`@AGENTS.md` in `CLAUDE.md`, a one-line "see AGENTS.md" elsewhere). Two copies of the rules is the failure mode; they drift within a week.
 - **Monorepo with per-folder instructions** → keep them, link each from **Layout**, and let the root `AGENTS.md` stay project-wide. Do not flatten folder rules into the root.
 
@@ -67,7 +67,7 @@ That lands `AGENTS.md`, `CLAUDE.md`, `TASKS.md`, `docs/`, and `.claude/skills/`.
 | Lane ownership | Actual top-level folders. Split by what a change touches, and give every folder exactly one lane. |
 | The bet, **Who** | Landing page, pitch deck, the last thing you told a user. |
 | Rules of the game | Invariants already enforced in code: auth, tenancy, pricing, limits, data retention. |
-| Stages and gates | What already shipped, and the metric you are currently waiting on. |
+| Stages and gates | What already shipped, and the metric you are currently waiting on. The stage you are in goes on the **Now** line; if you are not sure, leave it `—` and run the `change-direction` skill with the owner. |
 | Risks and kill criteria | Open issues, incidents, the thing you keep postponing. |
 | Glossary | Domain words used in the codebase, including the ones that mean two things. |
 
@@ -102,6 +102,17 @@ Then give every piece of work already in flight a row: open PRs, half-built bran
 
 Each commit is reviewable alone, and stopping after any of them still leaves a working repo. Never bundle the retrofit with a product change.
 
+## Already on an older version of this template
+
+Projects adopted before the **Now** stage existed need four small pieces, in one commit:
+
+1. Copy `.claude/skills/change-direction/` in.
+2. In `AGENTS.md`, replace Rule 5, add Rule 8, add the `change-direction` row to the must-use skills table, and add the Parked sentence to Rule 1 step 3. Keep your own rule numbers if they differ.
+3. In `docs/0-strategy.md`, add `**Now:** —` under "Stages and gates".
+4. In `TASKS.md`, add the **Every phase says who it serves** line to the header.
+
+Leave existing phases without `**For:**` lines. They show as unsorted until the first `change-direction` run, which sets the Now line and sorts them with the owner.
+
 ## Both paths end here
 
 ```text
@@ -111,6 +122,7 @@ Each commit is reviewable alone, and stopping after any of them still leaves a w
 [ ] AGENTS.md lanes match real folders, and every folder has one lane
 [ ] dev / test / build commands were copied from CI and run once
 [ ] docs/0-strategy.md describes the product that exists (or will exist)
+[ ] docs/0-strategy.md has a Now line naming the stage the work serves
 [ ] the first ready row in TASKS.md is real work, not a placeholder
 [ ] docs/3-features.md matches what actually ships
 [ ] README.md describes the project, not the template
