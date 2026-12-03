@@ -23,6 +23,10 @@
 
 ## 3. Stages and gates
 
+**Now:** [FILL: the stage the work serves today, named exactly as in the Stage column]
+
+*One stage at a time. Every new idea is checked against it (Rule 5 in [`AGENTS.md`](../AGENTS.md)), and only the [`change-direction`](../.claude/skills/change-direction/SKILL.md) skill changes it (Rule 8).*
+
 | Stage | What ships | Gate to continue |
 |---|---|---|
 | [FILL] | [FILL] | [FILL: the number or event that says go] |
