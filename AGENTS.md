@@ -20,6 +20,7 @@ Project context for coding agents (Claude Code, opencode, etc.). Read this first
   - `docs/1-ideas/` — raw ideas in the owner's words, before any plan (`I##-slug.md`).
   - `docs/2-plans/` — build scopes and plans.
   - `docs/3-features.md` — feature catalog (high level); detail per feature in `docs/3-features/<feature>/`.
+  - `docs/5-review.md` — what blocks a task in review, and the reviewer brief (Rule 9).
 - `.claude/skills/` — project skills, one folder each; read by Claude Code and opencode (Rule 6).
 
 ## Lanes — the frontier model builds UI, the cheap model builds the backend
@@ -47,7 +48,7 @@ The interview asks, per role: the agent, the model ID, the effort, the switch co
 
 ### Rule 1 — Pre-flight (before any work)
 
-1. **Who am I?** Find the row in `SETUP.md` whose agent and model match the ones you are running on — that row's role is your lane. No row matches → you are nobody for task work; stop and say: "`<ROLE>` work runs on `<agent>` + `<model>`. Switch with `<switch command>`." Non-task work — capturing an idea, editing docs, answering a question — runs on any agent.
+1. **Who am I?** A session started by a review or escalation brief (Rule 9) takes that role and skips the rest of this rule; a matching model alone never makes you a reviewer. Otherwise find the lane row in `SETUP.md` whose agent and model match the ones you are running on — that row's role is your lane. No row matches → you are nobody for task work; stop and say: "`<ROLE>` work runs on `<agent>` + `<model>`. Switch with `<switch command>`." Non-task work — capturing an idea, editing docs, answering a question — runs on any agent.
 2. **Read `TASKS.md`.** If a task of yours is `[~]`, resume it.
 3. **Otherwise take the first `[ ]` task, top to bottom, whose `Needs` are all `[x]`.** The queue is newest-first, so that is the newest ready task. Rows under **Parked — not blocking** are not in the queue.
 4. **Owner check.** If it is not yours, **stop before touching code**:
@@ -79,13 +80,13 @@ A plan stays `**Status:** reviewed` until all its tasks are `[x]`; then mark it 
 
 ### Rule 4 — Flag done so the next task can start
 
-Done means the task's **Done when** is true (tests pass, flow verified, evidence in the Log). Then, in the same session:
+Done means the task's **Done when** is true (tests pass, flow verified, evidence in the Log) and, for a task Rule 9 covers, a fresh review returned `pass`. Then, in the same session:
 
 1. `[~]` → `[x]` in `TASKS.md`, append `— done YYYY-MM-DD`, and move the row to **Done** at the bottom.
 2. Add one line to the **Log**: `YYYY-MM-DD <ID> <LANE>: <what changed, what the other lane must know>`.
 3. Run Rule 1 again. Yours → continue. Other lane → stop with the handoff message.
 
-Never mark `[x]` if checks fail. Blocked outside your lane → `[!]` with the reason and stop.
+Never mark `[x]` if checks fail or a required review has not passed. Blocked outside your lane → `[!]` with the reason and stop.
 
 **Status markers:** `[ ]` todo · `[~]` in progress · `[x]` done · `[!]` blocked.
 
@@ -150,6 +151,26 @@ When a task needs another role's agent or model, look it up in `SETUP.md` and de
 - **Every phase says who it serves.** The line under each `## Phase` heading in `TASKS.md` is `**For:** milestone` or `**For:** side quest`. A phase without one is unsorted; the next direction change sorts it.
 - **Changing direction never deletes work.** Open rows that no longer serve the Now stage move, unchanged, to **Parked — not blocking**, and the change is one `DIRECTION` line in the Log.
 
+### Rule 9 — Code gets a fresh review before done
+
+The session that builds a task never approves it. What blocks, the evidence it needs, and the reviewer brief are in [`docs/5-review.md`](docs/5-review.md). The REVIEW and ESCALATE rows are in [`SETUP.md`](SETUP.md).
+
+**Which tasks.** Every task that changes code, config, a migration, or a build. Skip it for docs-only work, a copy, spacing, or timing tweak, content the owner reads before it ships, and `OWNER` tasks. Anything that touches sign-in, user data, payments, secrets, migrations, or deploy is always reviewed, however small.
+
+**The loop.** The task stays `[~]` until it ends.
+
+1. **Build,** then run the checks under "Common commands" until they are green.
+2. **Commit locally:** this task's files only, staged by path, message starting with the task ID. Leave `TASKS.md` out, so the diff carries no account from the builder. Never push.
+3. **Delegate a fresh REVIEW session** (Rule 7) with the brief in `docs/5-review.md`.
+4. `pass` → Rule 4. The `TASKS.md` update may be its own local commit.
+5. `block` → the builder fixes, runs the checks, commits, and a **new** REVIEW session checks.
+6. **Second `block`** → ESCALATE gets one fix attempt, briefed with the task row, the commits, and the open findings. For that attempt it may edit the files of the task's lane. It runs the checks and commits, then a new REVIEW session checks.
+7. **Still `block`** → `[!]`, with the open findings, for the owner.
+
+- **Owner decisions skip the queue.** A finding that needs a product choice, legal wording, or accepting a risk goes straight to the owner, at any step.
+- **No reviewer, no done.** If the harness cannot reach REVIEW, leave the task `[~]` and stop: "Review for `<ID>` runs on `<agent>` on `<model>` (`<switch command>`)." The builder never reviews its own work instead. The owner can waive a review for one task; record it in the Log.
+- **Log every round:** `YYYY-MM-DD <ID> REVIEW: <pass | block>, round <n>, <count> blocking, commits <first>..<last>`.
+
 ## Naming
 
 One format for every role, so any agent reads any file. Based on the Google [JavaScript](https://google.github.io/styleguide/jsguide.html), [HTML/CSS](https://google.github.io/styleguide/htmlcssguide.html) and [JSON](https://google.github.io/styleguide/jsoncguide.html) style guides. Where a framework fixes a name (`page.tsx`, `index.ts`, `__init__.py`), the framework wins. New code follows this; existing names are fixed only when a task already touches the file.
@@ -186,4 +207,4 @@ One format for every role, so any agent reads any file. Based on the Google [Jav
 - **Keep this file small.** If a rule only matters for one folder, put it in that folder's `AGENTS.md`. Only project-wide rules belong here.
 - **No secrets in this file.** Environment variables live in `.env` (gitignored). See `.env.example` for the shape.
 - **Don't add comments to code unless asked.** Match existing style.
-- **No commits unless explicitly asked.**
+- **No commits unless explicitly asked,** except the local task commits in Rule 9. Never push unless asked.

@@ -20,7 +20,7 @@ Greenfield is a straight line. A retrofit runs the same pipeline in reverse for 
    cd my-project && git init
    ```
 
-2. **Fill the blanks before you start building.** Open your coding agent first: Rule 0 runs the setup interview and fills `SETUP.md` with your UI agent + frontier model and your BACKEND agent + cheap model. Then `grep -rn "\[FILL" SETUP.md AGENTS.md docs/` lists the rest — `AGENTS.md` (pitch, stack, lanes, layout), `docs/0-strategy.md` (bet, rules, gates, risks, glossary) — plus the title and **Queue source** in `TASKS.md`.
+2. **Fill the blanks before you start building.** Open your coding agent first: Rule 0 runs the setup interview and fills `SETUP.md` with your UI agent + frontier model, your BACKEND agent + cheap model, and the REVIEW and ESCALATE roles. Then `grep -rn "\[FILL" SETUP.md AGENTS.md docs/` lists the rest — `AGENTS.md` (pitch, stack, lanes, layout), `docs/0-strategy.md` (bet, rules, gates, risks, glossary) — plus the title and **Queue source** in `TASKS.md`.
 
 3. **Name the lanes against folders that will exist**, not folders you hope to have. If one person and one agent do everything, put the same agent and model in both `SETUP.md` rows, but keep the folder split; unwinding two half-owned folders is not cheap.
 
@@ -54,7 +54,7 @@ That lands `AGENTS.md`, `CLAUDE.md`, `TASKS.md`, `docs/`, and `.claude/skills/`.
 
 ### 2. Merge agent rules, never replace them
 
-- **`AGENTS.md` already exists** → keep its project facts (stack, commands, conventions) and splice in the template's **Lanes** table, **Rules 0–8**, **Naming**, and status markers. Copy `SETUP.md` and run the setup interview. The rules assume `TASKS.md` and `docs/` exist; copy those first.
+- **`AGENTS.md` already exists** → keep its project facts (stack, commands, conventions) and splice in the template's **Lanes** table, **Rules 0–9**, **Naming**, and status markers. Copy `SETUP.md` and run the setup interview. The rules assume `TASKS.md` and `docs/` exist; copy those first.
 - **Only `CLAUDE.md`, `.cursorrules`, `.github/copilot-instructions.md`, or `GEMINI.md` exist** → make `AGENTS.md` canonical and reduce the others to pointers (`@AGENTS.md` in `CLAUDE.md`, a one-line "see AGENTS.md" elsewhere). Two copies of the rules is the failure mode; they drift within a week.
 - **Monorepo with per-folder instructions** → keep them, link each from **Layout**, and let the root `AGENTS.md` stay project-wide. Do not flatten folder rules into the root.
 
@@ -104,6 +104,19 @@ Each commit is reviewable alone, and stopping after any of them still leaves a w
 
 ## Already on an older version of this template
 
+### Before fresh review (Rule 9)
+
+In one commit:
+
+1. Copy `docs/5-review.md` in. If `5-` is taken in your `docs/`, use the next free number and fix the links.
+2. In `AGENTS.md`, add Rule 9, the review sentences in Rule 1 step 1 and Rule 4, the `5-review.md` line under **Layout**, and the Rule 9 exception to "No commits unless explicitly asked". Keep your own rule numbers if they differ.
+3. In `SETUP.md`, add the **Review roles** table, then run the setup interview for those two rows.
+4. In `TASKS.md`, add the **Review** line to the header.
+
+Tasks already `[x]` stay done. To check them anyway, run the audit at the end of `docs/5-review.md`.
+
+### Before the Now stage
+
 Projects adopted before the **Now** stage existed need four small pieces, in one commit:
 
 1. Copy `.claude/skills/change-direction/` in.
@@ -118,6 +131,7 @@ Leave existing phases without `**For:**` lines. They show as unsorted until the 
 ```text
 [ ] grep -rn "\[FILL" SETUP.md AGENTS.md docs/ returns nothing
 [ ] SETUP.md Confirmed by names you, and every agent in it lists the grilling skill
+[ ] a delegated REVIEW session has been started once from each lane's agent
 [ ] TASKS.md title and Queue source are filled
 [ ] AGENTS.md lanes match real folders, and every folder has one lane
 [ ] dev / test / build commands were copied from CI and run once

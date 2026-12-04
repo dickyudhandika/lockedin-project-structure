@@ -7,6 +7,8 @@ Execution queue. Rules: [`AGENTS.md`](AGENTS.md). Specs: [`docs/`](docs/README.m
 
 `[ ]` todo · `[~]` in progress · `[x]` done · `[!]` blocked
 
+**Review:** a task that changes code is `[x]` only after a fresh review passes (Rule 9). It stays `[~]` while review runs.
+
 **Lanes:** `UI` (frontier model) · `BACKEND` (cheap model) · any extra role · `OWNER` = human. Which agent and model run each one: [`SETUP.md`](SETUP.md). A lane not listed there is set up first (Rule 0).
 
 **Queue source:** [FILL: the plan this queue is split from, e.g. `docs/2-plans/mvp-scope.md`].
@@ -42,3 +44,4 @@ _none_
 - YYYY-MM-DD SETUP OWNER: Project created from the project-structure template. First ready task: **OWNER1**.
 - 2026-11-30 SETUP OWNER: Queue order flipped to newest-first; new tasks go on top and completed rows move to **Done**.
 - 2026-12-03 SETUP OWNER: One **Now** stage in `docs/0-strategy.md`; new ideas are checked against it (Rule 5), every phase carries a `**For:**` line, and only the `change-direction` skill moves Now (Rule 8).
+- 2026-12-05 SETUP OWNER: Code tasks get a fresh review before `[x]` (Rule 9, `docs/5-review.md`), with REVIEW and ESCALATE rows in `SETUP.md` and one local commit per task.

@@ -17,6 +17,8 @@
     &nbsp;·&nbsp;
     <strong>Ideas never jump to code</strong>
     &nbsp;·&nbsp;
+    <strong>Nobody approves their own work</strong>
+    &nbsp;·&nbsp;
     <strong>MIT</strong>
   </p>
 
@@ -49,6 +51,7 @@ Coding agents are fast, and they drift. Left alone they edit each other's files,
 - **Ideas turn into code** the moment someone types them into a chat. The plan lives in memory, then disappears.
 - **A new teammate** inherits another person's models, tools, and half-finished tasks.
 - **Docs and code** disagree, and nobody knows which one to trust.
+- **Done means "the builder says so."** The session that wrote the code is the only one that checked it.
 - **Every idea gets built.** Triage has nothing to compare an idea against, so the newest idea wins and the milestone drifts.
 
 Built from real projects, not from a whiteboard.
@@ -65,12 +68,12 @@ Built from real projects, not from a whiteboard.
 
 The template connects three parts:
 
-1. **`SETUP.md`**: records which agent and model run each role (UI, BACKEND, and any extra role). The agent reads it first and runs a setup interview when a cell is blank.
+1. **`SETUP.md`**: records which agent and model run each role (UI, BACKEND, REVIEW, ESCALATE, and any extra role). The agent reads it first and runs a setup interview when a cell is blank.
 2. **`AGENTS.md` + `TASKS.md`**: the rules and the queue. Each task has exactly one owner lane, and handoffs between lanes are explicit.
 3. **`docs/`**: ideas, plans, and features, each in its own folder with its own status.
 
 ```text
-setup → idea → check against Now → plan → grill → tasks → feature doc
+setup → idea → check against Now → plan → grill → tasks → build → fresh review → done
 ```
 
 - **Setup**: before anything else, the agent asks which agent and model you use for UI (your frontier model) and for BACKEND (your cheap model), and writes them to `SETUP.md`. Any other role, e.g. `CAPTION`, is set up the same way the first time it is needed.
@@ -80,7 +83,8 @@ setup → idea → check against Now → plan → grill → tasks → feature do
 - **Plan**: `docs/2-plans/`, ends with its work split by lane.
 - **Grill**: the plan is stress-tested with the `grilling` skill (`/grill-me`) before it is `reviewed`.
 - **Tasks**: one row per item in `TASKS.md`, each owned by `UI`, `BACKEND`, an extra role from `SETUP.md`, or `OWNER` (human).
-- **Done**: `Done when` observed, row flagged `[x]`, one line in the Log.
+- **Review**: a code task gets one local commit, then a fresh reviewer who sees the task and the diff, not the builder's explanation. Only findings with evidence block. A second block gets one attempt from a stronger model, then comes to you.
+- **Done**: `Done when` observed and review passed, row flagged `[x]`, one line in the Log.
 
 ## What this is not
 
@@ -99,7 +103,7 @@ cd my-project && git init
 
 ### 2. Open your coding agent
 
-Open Claude Code, opencode, or any agent that reads `AGENTS.md`. Rule 0 starts the setup interview and fills `SETUP.md` with your UI and BACKEND agents and models.
+Open Claude Code, opencode, or any agent that reads `AGENTS.md`. Rule 0 starts the setup interview and fills `SETUP.md` with your UI, BACKEND, REVIEW, and ESCALATE agents and models.
 
 ### 3. Fill the blanks
 
@@ -121,7 +125,7 @@ Start with `OWNER1` in `TASKS.md`, then `BACKEND1` to scaffold the stack. Every 
 |-----------|-------------|
 | **Repo** | Any git repo, new or existing |
 | **Coding agent** | One that reads `AGENTS.md` and `.claude/skills/`, such as Claude Code or opencode |
-| **Models** | One frontier model for UI and one cheaper model for BACKEND (they can be the same model) |
+| **Models** | One frontier model for UI and one cheaper model for BACKEND (they can be the same model); a reviewer and an escalation model, ideally not the one that built the task |
 | **Owner** | A human for `OWNER` tasks: accounts, secrets, pricing, curation |
 
 ## What's included
@@ -132,6 +136,7 @@ Start with `OWNER1` in `TASKS.md`, then `BACKEND1` to scaffold the stack. Every 
 - **Ideas inbox**: `docs/1-ideas/`, owner's words verbatim, captured and never built directly.
 - **One Now stage**: `docs/0-strategy.md` names the stage the work serves, every phase in `TASKS.md` says `milestone` or `side quest`, and `change-direction` moves Now on purpose.
 - **Grilled plans**: a plan is `draft` until a grilling session gives it a `Grilled` date.
+- **Fresh review**: `docs/5-review.md` names the five things that block a task and the evidence each needs; your project rules in `docs/0-strategy.md` plug into it.
 - **Skills**: `.claude/skills/` ships `grilling`, `grill-me`, and `change-direction`; one folder per skill, read by every agent.
 - **Naming conventions**: one format for tasks, files, CSS, API paths, tables, env vars, and JSON keys.
 - **Delegation inside the session**: when a task needs another role's model, the agent delegates in place instead of opening a new session.
@@ -140,7 +145,7 @@ Start with `OWNER1` in `TASKS.md`, then `BACKEND1` to scaffold the stack. Every 
 
 ```text
 SETUP.md               # which agent + model run each role, filled per person, first
-AGENTS.md              # rules: setup, lanes, pre-flight, handoff, ideas, skills, direction, naming
+AGENTS.md              # rules: setup, lanes, pre-flight, handoff, ideas, skills, direction, review, naming
 CLAUDE.md              # imports AGENTS.md so Claude Code and opencode read the same rules
 TASKS.md               # the work queue + Log
 README.md              # replace with the project's own
@@ -155,6 +160,7 @@ docs/
   0-strategy.md          # evergreen: the bet, rules, gates, Now stage, glossary
   3-features.md          # catalog, one short entry per feature
   4-contract-requests.md # UI → BACKEND asks
+  5-review.md            # what blocks a task, reviewer brief, verdict format
   README.md              # how docs work + conventions
 ```
 
@@ -168,15 +174,16 @@ The full text is in [`AGENTS.md`](AGENTS.md).
 | **1 · Pre-flight** | Find your lane, read `TASKS.md`, take the first ready task, stop if it is not yours |
 | **2 · Stay in your lane** | Edit only your lane's files; cross-lane needs become a contract request or a queued task |
 | **3 · Plans are grilled** | A plan becomes tasks, one lane each, before any code |
-| **4 · Flag done** | `[x]` and move to **Done**, a dated line in the Log, then run pre-flight again |
+| **4 · Flag done** | After review passes: `[x]` and move to **Done**, a dated line in the Log, then run pre-flight again |
 | **5 · Ideas are checked against Now** | Into `docs/1-ideas/`, then one question: for the milestone, a side quest, later, or a new direction |
 | **6 · Skills live in one place** | `.claude/skills/<name>/SKILL.md`, nowhere else |
 | **7 · Delegate inside the session** | Use the harness's own delegation; open a new session only when asked |
 | **8 · One Now stage** | Only `change-direction` moves it; every phase says `milestone` or `side quest`; parked work is never deleted |
+| **9 · Fresh review** | The builder never approves its own code; block → fix → new reviewer → one escalation → owner |
 
 ## Documentation
 
-- **Start here**: [`docs/README.md`](docs/README.md) · [`docs/0-strategy.md`](docs/0-strategy.md) · [`docs/3-features.md`](docs/3-features.md)
+- **Start here**: [`docs/README.md`](docs/README.md) · [`docs/0-strategy.md`](docs/0-strategy.md) · [`docs/3-features.md`](docs/3-features.md) · [`docs/5-review.md`](docs/5-review.md)
 - **Process**: [`AGENTS.md`](AGENTS.md) · [`SETUP.md`](SETUP.md) · [`TASKS.md`](TASKS.md) · [`ADOPTION.md`](ADOPTION.md)
 - **Skills**: [`grilling`](.claude/skills/grilling/SKILL.md) · [`grill-me`](.claude/skills/grill-me/SKILL.md) · [`change-direction`](.claude/skills/change-direction/SKILL.md)
 

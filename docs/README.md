@@ -13,10 +13,11 @@ docs/
   0-strategy.md          # evergreen product truth — concept, mechanics, playbook, Now stage
   3-features.md          # feature catalog (high level, one entry per feature)
   4-contract-requests.md # UI → BACKEND requests (lane workflow)
+  5-review.md            # evergreen: what blocks a task in review, and the reviewer brief
   README.md              # this file — how docs work
 ```
 
-The numbers are the pipeline stage, shared by folders and files: `0` strategy → `1` ideas → `2` plans → `3` features (the catalog `3-features.md` sits beside its `3-features/` folder) → `4` live contract requests → `9` archive. Explorers list folders before files, so the numbers order each group. `README.md` stays unnumbered so GitHub renders it. Use `5-`…`8-` for anything new that belongs between building and archiving.
+The numbers are the pipeline stage, shared by folders and files: `0` strategy → `1` ideas → `2` plans → `3` features (the catalog `3-features.md` sits beside its `3-features/` folder) → `4` live contract requests → `5` review → `9` archive. Explorers list folders before files, so the numbers order each group. `README.md` stays unnumbered so GitHub renders it. Use `6-`…`8-` for anything new that belongs between building and archiving.
 
 Start at [`0-strategy.md`](0-strategy.md) for *what and why*. Feature detail lives in [`3-features/`](3-features/) — the catalog is [`3-features.md`](3-features.md). Anything not yet decided starts in [`1-ideas/`](1-ideas/README.md).
 

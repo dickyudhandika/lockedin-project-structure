@@ -15,6 +15,15 @@ Rule 0 in [`AGENTS.md`](AGENTS.md) runs the setup interview with the [`grilling`
 
 What each role owns, file by file, is the **Lanes** table in [`AGENTS.md`](AGENTS.md). One person with one agent can put the same agent and model in both rows; the lanes still stay separate.
 
+## Review roles
+
+Used by Rule 9 in [`AGENTS.md`](AGENTS.md). They own no files and have no task rows.
+
+| Role | Job | Agent | Model ID | Effort | Switch command |
+|---|---|---|---|---|---|
+| **REVIEW** | A fresh check of a finished code task. Reads, runs checks, returns a verdict; edits nothing. A different model from the builder where you have one. | [FILL: e.g. Claude Code] | [FILL: e.g. `claude-sonnet-5-5`] | [FILL: e.g. high] | [FILL: e.g. `/model claude-sonnet-5-5`] |
+| **ESCALATE** | One fix attempt after a second `block`. Your strongest model; if it already builds the lane, a fresh session at higher effort. | [FILL: e.g. Claude Code] | [FILL: e.g. `claude-opus-5-5`] | [FILL: e.g. xhigh] | [FILL: e.g. `/model claude-opus-5-5`] |
+
 ## Extra roles
 
 _none_
