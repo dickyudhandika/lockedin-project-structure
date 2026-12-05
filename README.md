@@ -68,7 +68,7 @@ Built from real projects, not from a whiteboard.
 
 The template connects three parts:
 
-1. **`SETUP.md`**: records which agent and model run each role (UI, BACKEND, REVIEW, ESCALATE, and any extra role). The agent reads it first and runs a setup interview when a cell is blank.
+1. **`SETUP.md`**: records which agent and model run each role (UI, BACKEND, REVIEW, BACKUP, ESCALATE, and any extra role). The agent reads it first and runs a setup interview when a cell is blank.
 2. **`AGENTS.md` + `TASKS.md`**: the rules and the queue. Each task has exactly one owner lane, and handoffs between lanes are explicit.
 3. **`docs/`**: ideas, plans, and features, each in its own folder with its own status.
 
@@ -83,7 +83,7 @@ setup → idea → check against Now → plan → grill → tasks → build → 
 - **Plan**: `docs/2-plans/`, ends with its work split by lane.
 - **Grill**: the plan is stress-tested with the `grilling` skill (`/grill-me`) before it is `reviewed`.
 - **Tasks**: one row per item in `TASKS.md`, each owned by `UI`, `BACKEND`, an extra role from `SETUP.md`, or `OWNER` (human).
-- **Review**: a code task gets one local commit, then a fresh reviewer who sees the task and the diff, not the builder's explanation. Only findings with evidence block. A second block gets one attempt from a stronger model, then comes to you.
+- **Review**: a code task gets one local commit, then a fresh reviewer who sees the task and the diff, not the builder's explanation. Only findings with evidence block. A second block gets one attempt from a stronger model, then comes to you. If the reviewer can't be reached, a backup reviewer steps in, and the reviewer rechecks its passes later.
 - **Done**: `Done when` observed and review passed, row flagged `[x]`, one line in the Log.
 
 ## What this is not
