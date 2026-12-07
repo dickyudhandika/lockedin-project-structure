@@ -10,7 +10,7 @@ docs/
   2-plans/               # build scopes and plans
   3-features/            # one folder per feature: detail docs + attachments
   9-archive/             # finished one-off docs (status: done)
-  0-strategy.md          # evergreen product truth — concept, mechanics, playbook, Now stage
+  0-strategy.md          # evergreen product truth — concept, mechanics, playbook, dateless roadmap
   3-features.md          # feature catalog (high level, one entry per feature)
   4-contract-requests.md # UI → BACKEND requests (lane workflow)
   5-review.md            # evergreen: what blocks a task in review, and the reviewer brief
@@ -38,4 +38,4 @@ Each step has one home. An idea is never a plan, a plan is never a work order, a
 - **Feature folders own their attachments.** Images, diagrams, and exports go in the feature folder's `assets/`, never in a central pile. Start a new feature by copying [`3-features/_template/`](3-features/_template/).
 - **Plans split by lane before execution.** Every build plan ends with its work split: `UI`, `BACKEND`, an extra role from [`SETUP.md`](../SETUP.md), or `OWNER` (human). Execution status lives only in [`TASKS.md`](../TASKS.md) — a plan stays `reviewed` until its tasks are `[x]`.
 - **Strategy supersedes.** Where docs conflict, `0-strategy.md` decides once the question is answered; other docs follow it.
-- **One Now stage.** `0-strategy.md` names the stage the work serves today. Every new idea is checked against it, and only the `change-direction` skill changes it (Rules 5 and 8 in [`AGENTS.md`](../AGENTS.md)).
+- **One milestone.** The **Now** block at the top of [`TASKS.md`](../TASKS.md) names the milestone the work serves today and its aim. Every new idea is checked against it, and only the `change-direction` skill changes it (Rules 5 and 8 in [`AGENTS.md`](../AGENTS.md)). `0-strategy.md` keeps the dateless **Roadmap** of stages a milestone comes from; dates and aims never go there.

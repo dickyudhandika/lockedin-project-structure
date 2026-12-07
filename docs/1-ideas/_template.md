@@ -39,7 +39,7 @@ Out of scope by prior decision: anything an earlier doc already ruled out (link 
 ## Triage
 
 > Filled when the owner answers "Is this for **Now**?" (Rule 5 in `AGENTS.md`), or later at triage by BACKEND or the owner. Leave empty while raw.
-> **Verdict** is `milestone`, `side quest`, `later`, `new direction`, or `drop`; while `docs/0-strategy.md` has no **Now** line, it is `build`, `park`, or `drop`.
+> **Verdict** is `milestone`, `later`, `new direction`, or `drop`; while the **Milestone** in `TASKS.md` is empty (`—`), it is `build`, `park`, or `drop`.
 
 - **Verdict:** —
 - **Why:** —

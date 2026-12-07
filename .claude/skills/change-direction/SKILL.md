@@ -1,60 +1,85 @@
 ---
 name: change-direction
-description: "Change the project's Now stage on purpose: show where the project stands, grill the owner on the new direction, write the new Now line in docs/0-strategy.md, sort the open phases in TASKS.md into milestone, side quest, or parked, and log the change. Use when the owner says 'change direction' or 'new milestone', when an idea's verdict is 'new direction', or when the owner asks to set an empty Now line. Any agent, any role; the owner answers."
+description: "Change the project's milestone on purpose: show where the project stands, grill the owner on the new milestone and its aim, write the Now block at the top of TASKS.md, keep the dateless Roadmap in docs/0-strategy.md in step, sort the open rows into Now or Parked, and log the change. It also moves a project on the older layout (phases, For lines, a Now line in the strategy) onto the Now block. Use when the owner says 'change direction' or 'new milestone', when an idea's verdict is 'new direction', or when the owner asks to set an empty milestone. Any agent, any role; the owner answers."
 ---
 
 # change-direction
 
-The **Now** line in `docs/0-strategy.md` names the one stage the work serves. This skill is the only way it changes (Rule 8 in `AGENTS.md`). Run the five steps in order, in one session, with the owner. Write no code.
+The **Now** block at the top of `TASKS.md` names the one milestone the work serves and its **Aim**. This skill is the only way either changes (Rule 8 in `AGENTS.md`). Run the five steps in order, in one session, with the owner. Write no code.
 
 ## 1. Show where the project stands
 
-Read `docs/0-strategy.md`, `TASKS.md`, and `docs/1-ideas/`. Show the owner, in one short message:
+Read `TASKS.md`, `docs/0-strategy.md`, and `docs/1-ideas/`. Show the owner, in one short message:
 
-- **Now:** the current stage and its gate, or "not set".
-- **Open phases:** every phase in `TASKS.md` that still has `[ ]`, `[~]`, or `[!]` rows: its name, its `**For:**` label (or "unsorted"), and how many rows are open.
+- **Now:** the milestone and its aim, or "not set". When the aim has a date, say whether it is met, missed, or still open, with the evidence for that answer.
+- **Open rows:** how many rows under **Now** are `[ ]`, `[~]`, or `[!]`, and the IDs of the blocked ones.
+- **Roadmap:** the stages in `docs/0-strategy.md`, and which one the milestone came from.
 - **Ideas waiting:** ideas whose verdict is `later` or `park`, or still empty.
 - **Last change:** the latest `DIRECTION` line in the Log, or "never".
 
-**First change only.** If the Log has no `DIRECTION` line yet and `docs/0-strategy.md` has a `**Came from:**` line (the research or bet the project started from), read the milestones or conclusions there now. They are a starting point for the stages, not something to keep in sync: never read them again on a later run.
+**Older layout.** The project is on an older layout when any of these prints something:
 
-## 2. Grill the new direction
+```bash
+grep -nE '^## Phase|^\*\*For:\*\*' TASKS.md
+grep -n '^\*\*Now:\*\*' docs/0-strategy.md
+```
+
+Say so in the same message. Its old **Now** line and the gate in that stage's row are the starting point for step 2, and steps 3 and 4 move it onto the Now block.
+
+**First change only.** If the Log has no `DIRECTION` line yet and `docs/0-strategy.md` has a `**Came from:**` line (the research or bet the project started from), read the milestones or conclusions there now. They are a starting point for the Roadmap, not something to keep in sync: never read them again on a later run.
+
+## 2. Grill the new milestone
 
 Use the [`grilling`](../grilling/SKILL.md) skill. The decisions to settle:
 
-- **The Now stage:** a row already in the stages table, or a new one.
-- **What ships** in it, and its **gate**: the number or event that says go.
-- **What is not part of it**, said out loud, so the next idea can be checked against it.
+- **The milestone:** the Roadmap stage it serves, or a new stage to add to the Roadmap.
+- **The aim:** one sentence the owner can answer yes or no on a given day, with that day written `YYYY-MM-DD`. Push back until it passes:
+  - "Build a consistent weekly cadence" is a direction, not an aim. It belongs in the Roadmap.
+  - "All four primary slots posted by 2026-12-11, each with a live URL in the calendar" is an aim.
+
+Work that helps the milestone without counting toward the aim, such as an optional extra, still goes under **Now**. The aim alone says when the milestone is done; change the aim only when what "done" means has changed.
 
 Stop when the owner confirms you share the same picture.
 
-## 3. Write the Now line
+## 3. Write the Now block
 
-In `docs/0-strategy.md`, under "Stages and gates":
+1. In `TASKS.md`, directly under `## Now`, set the two lines:
 
-1. Add or edit the stage's row: Stage · What ships · Gate to continue. Keep finished stages in the table.
-2. Set `**Now:** <stage>`, with the stage name exactly as it reads in the Stage column.
+   ```md
+   **Milestone:** <the stage name>
+   **Aim:** <one yes-or-no sentence with its YYYY-MM-DD date>
+   ```
 
-## 4. Sort the open phases
+2. If the milestone's stage is new, add it to the Roadmap in `docs/0-strategy.md`: Stage · What it proves, with no dates. Keep finished stages in the Roadmap. Never put a date, an aim, or a Now line in the strategy.
 
-For every phase with open rows, propose one label, and show the whole list at once:
+**Older layout.** Also, in the same session:
 
-- `milestone`: it serves the new Now stage.
-- `side quest`: worth keeping, but not the milestone.
+- In `docs/0-strategy.md`, rename "Stages and gates" to "Roadmap", keep one row per stage with what it proves and no dates or gates, and delete the `**Now:**` line. The old gate of the stage you are moving off goes into the Log line in step 5.
+- In `TASKS.md`, add `## Now` with the two lines above the first phase, and replace the header line about phases (`**Every phase says who it serves:**`) with the **Now** line from the template header.
+
+## 4. Sort the open rows
+
+For every open row (`[ ]`, `[~]`, `[!]`) under **Now**, and in an older layout every open row in a phase, propose one label and show the whole list at once:
+
+- `keep`: it helps reach the new aim.
 - `park`: not now.
 
 The owner changes any line, then confirms. Then:
 
-- **Kept phases:** set the `**For:**` line directly under the `## Phase` heading, adding it if it is missing.
-- **Parked phases:** move the whole phase under **Parked — not blocking**: its heading (as `###`), its intro, and its open rows, unchanged. Add `Parked YYYY-MM-DD at a direction change.` under the heading. A later direction change can move it back up the same way.
-- **Ideas:** an idea whose verdict was `new direction` and that led to this run becomes `milestone`.
+- **Kept rows** stay under **Now**. From phases, they move under **Now** in the order they had, newest first.
+- **Parked rows** move under **Parked — not blocking**, unchanged, beneath a heading `### Parked YYYY-MM-DD: <the milestone they served, or "unsorted">`. A later direction change can move them back up the same way.
+- **Done rows** (`[x]`) still sitting in a phase move to **Done**, unchanged.
+- **Emptied phases:** remove the `## Phase` heading, its `**For:**` line, and its intro. A plan or idea link the intro held goes into the Log line in step 5.
+- **Ideas:** rows from an idea whose verdict was `new direction`, and that led to this run, go under **Now**.
 
-Never delete a row, and never change a row's text or ID. Leave `[~]` rows where they are unless the owner says otherwise.
+Never delete a row, and never change a row's text or ID. Leave `[~]` rows under **Now** unless the owner says otherwise. If two open rows share an ID, show both and ask the owner which one stays open; mark the other `[x]` with its reason, without changing its text.
 
 ## 5. Log it
 
 Add one line to the **Log** in `TASKS.md`, the same way Rule 4 does:
 
-`YYYY-MM-DD DIRECTION OWNER: Now <old stage, or "not set"> → <new stage>. Why: <the owner's reason, in their words>. Parked: <phase names, or "none">.`
+`YYYY-MM-DD DIRECTION OWNER: <old milestone, or "not set"> → <new milestone>. Old aim: <met | missed | not set>, <the evidence>. New aim: <the aim>. Why: <the owner's reason, in their words>. Parked: <row IDs, or "none">.`
 
-Then name the first ready task for the new Now stage (Rule 1, step 3) in one line.
+On an older layout, add `Moved onto the Now block.` and the links kept from the removed phase intros.
+
+Then name the first ready task under **Now** (Rule 1, step 3) in one line.
