@@ -20,7 +20,7 @@ Greenfield is a straight line. A retrofit runs the same pipeline in reverse for 
    cd my-project && git init
    ```
 
-2. **Fill the blanks before you start building.** Open your coding agent first: Rule 0 runs the setup interview and fills `SETUP.md` with your UI agent + frontier model, your BACKEND agent + cheap model, and the REVIEW and ESCALATE roles. Then `grep -rn "\[FILL" SETUP.md AGENTS.md docs/` lists the rest — `AGENTS.md` (pitch, stack, lanes, layout), `docs/0-strategy.md` (bet, rules, gates, risks, glossary) — plus the title and **Queue source** in `TASKS.md`.
+2. **Fill the blanks before you start building.** Open your coding agent first: Rule 0 runs the setup interview and fills `SETUP.md` with your UI agent + frontier model, your BACKEND agent + cheap model, and the REVIEW and ESCALATE roles. Then `grep -rn "\[FILL" SETUP.md AGENTS.md docs/` lists the rest — `AGENTS.md` (pitch, stack, lanes, layout), `docs/0-strategy.md` (bet, rules, roadmap, risks, glossary) — plus the title and **Queue source** in `TASKS.md`.
 
 3. **Name the lanes against folders that will exist**, not folders you hope to have. If one person and one agent do everything, put the same agent and model in both `SETUP.md` rows, but keep the folder split; unwinding two half-owned folders is not cheap.
 
@@ -67,7 +67,7 @@ That lands `AGENTS.md`, `CLAUDE.md`, `TASKS.md`, `docs/`, and `.claude/skills/`.
 | Lane ownership | Actual top-level folders. Split by what a change touches, and give every folder exactly one lane. |
 | The bet, **Who** | Landing page, pitch deck, the last thing you told a user. |
 | Rules of the game | Invariants already enforced in code: auth, tenancy, pricing, limits, data retention. |
-| Stages and gates | What already shipped, and the metric you are currently waiting on. The stage you are in goes on the **Now** line; if you are not sure, leave it `—` and run the `change-direction` skill with the owner. |
+| Roadmap | What already shipped and what comes next, as stages without dates. The stage you are in becomes the **Milestone** in the **Now** block of `TASKS.md`, with a yes-or-no **Aim** and its date; if you are not sure, leave both `—` and run the `change-direction` skill with the owner. |
 | Risks and kill criteria | Open issues, incidents, the thing you keep postponing. |
 | Glossary | Domain words used in the codebase, including the ones that mean two things. |
 
@@ -115,16 +115,21 @@ In one commit:
 
 Tasks already `[x]` stay done. To check them anyway, run the audit at the end of `docs/5-review.md`.
 
-### Before the Now stage
+### Before the Now block
 
-Projects adopted before the **Now** stage existed need four small pieces, in one commit:
+Two older layouts move the same way: projects adopted before the **Now** stage existed, and projects with a `**Now:**` line in `docs/0-strategy.md`, `## Phase` headings, and `**For:**` lines in `TASKS.md`. A project is on an older layout when either of the first two checks prints anything, or the third prints nothing:
 
-1. Copy `.claude/skills/change-direction/` in.
-2. In `AGENTS.md`, replace Rule 5, add Rule 8, add the `change-direction` row to the must-use skills table, and add the Parked sentence to Rule 1 step 3. Keep your own rule numbers if they differ.
-3. In `docs/0-strategy.md`, add `**Now:** —` under "Stages and gates".
-4. In `TASKS.md`, add the **Every phase says who it serves** line to the header.
+```bash
+grep -nE '^## Phase|^\*\*For:\*\*' TASKS.md     # current layout: nothing
+grep -n '^\*\*Now:\*\*' docs/0-strategy.md        # current layout: nothing
+grep -nE '^\*\*(Milestone|Aim):\*\*' TASKS.md     # current layout: both lines
+```
 
-Leave existing phases without `**For:**` lines. They show as unsorted until the first `change-direction` run, which sets the Now line and sorts them with the owner.
+To move one, in one commit:
+
+1. Copy `.claude/skills/change-direction/` in, replacing any older copy.
+2. In `AGENTS.md`, replace Rules 5 and 8 and Rule 3 step 3, the `docs/0-strategy.md` line under **Layout**, and the `change-direction` row in the must-use skills table. Add the Parked sentence to Rule 1 step 3 if it is missing. Keep your own rule numbers if they differ.
+3. Run the `change-direction` skill once with the owner. It sees the older layout, sets the **Milestone** and **Aim** (the old Now stage and its gate are the starting point), writes the **Now** block, moves every open row out of the phases into **Now** or **Parked**, turns "Stages and gates" into a dateless **Roadmap**, and logs the move.
 
 ## Both paths end here
 
@@ -136,7 +141,8 @@ Leave existing phases without `**For:**` lines. They show as unsorted until the 
 [ ] AGENTS.md lanes match real folders, and every folder has one lane
 [ ] dev / test / build commands were copied from CI and run once
 [ ] docs/0-strategy.md describes the product that exists (or will exist)
-[ ] docs/0-strategy.md has a Now line naming the stage the work serves
+[ ] TASKS.md has a Now block (Milestone and Aim, or — until the first change-direction run) and no ## Phase headings
+[ ] docs/0-strategy.md has a dateless Roadmap and no Now line
 [ ] the first ready row in TASKS.md is real work, not a placeholder
 [ ] docs/3-features.md matches what actually ships
 [ ] README.md describes the project, not the template

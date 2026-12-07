@@ -1,7 +1,7 @@
 # [FILL: project name] — Strategy
 > [FILL: tagline]
 
-*Single source of truth for what and why. Where other docs conflict with this one, this one decides.*
+*Single source of truth for what and why. Where other docs conflict with this one, this one decides. What is being worked on now, and by when, is the **Now** block in [`TASKS.md`](../TASKS.md).*
 
 **Status:** reviewed — evergreen source of truth; never moves to `docs/9-archive/`.
 
@@ -21,15 +21,13 @@
 2. [FILL]
 3. [FILL]
 
-## 3. Stages and gates
+## 3. Roadmap
 
-**Now:** [FILL: the stage the work serves today, named exactly as in the Stage column]
+*The stages this project moves through, in order, and what each one proves. No dates and no deadlines: the stage being worked on now, its aim, and its date are the **Now** block in [`TASKS.md`](../TASKS.md), and only the [`change-direction`](../.claude/skills/change-direction/SKILL.md) skill changes it (Rule 8 in [`AGENTS.md`](../AGENTS.md)).*
 
-*One stage at a time. Every new idea is checked against it (Rule 5 in [`AGENTS.md`](../AGENTS.md)), and only the [`change-direction`](../.claude/skills/change-direction/SKILL.md) skill changes it (Rule 8).*
-
-| Stage | What ships | Gate to continue |
-|---|---|---|
-| [FILL] | [FILL] | [FILL: the number or event that says go] |
+| Stage | What it proves |
+|---|---|
+| [FILL: a stage name] | [FILL: what is true once it is done, said without dates] |
 
 ## 4. Risks and kill criteria
 
