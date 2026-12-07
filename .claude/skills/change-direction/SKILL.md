@@ -68,8 +68,7 @@ The owner changes any line, then confirms. Then:
 
 - **Kept rows** stay under **Now**. From phases, they move under **Now** in the order they had, newest first.
 - **Parked rows** move under **Parked — not blocking**, unchanged, beneath a heading `### Parked YYYY-MM-DD: <the milestone they served, or "unsorted">`. A later direction change can move them back up the same way.
-- **Done rows** (`[x]`) still sitting in a phase move to **Done**, unchanged.
-- **Emptied phases:** remove the `## Phase` heading, its `**For:**` line, and its intro. A plan or idea link the intro held goes into the Log line in step 5.
+- **What is left of each phase** once its open rows have moved, its heading, intro and `[x]` rows, moves to **Done** unchanged, as history: the heading becomes `###` (and a `###` inside it becomes `####`), and its `**For:**` line goes. A phase with nothing left but its heading goes entirely.
 - **Ideas:** rows from an idea whose verdict was `new direction`, and that led to this run, go under **Now**.
 
 Never delete a row, and never change a row's text or ID. Leave `[~]` rows under **Now** unless the owner says otherwise. If two open rows share an ID, show both and ask the owner which one stays open; mark the other `[x]` with its reason, without changing its text.
@@ -80,6 +79,6 @@ Add one line to the **Log** in `TASKS.md`, the same way Rule 4 does:
 
 `YYYY-MM-DD DIRECTION OWNER: <old milestone, or "not set"> → <new milestone>. Old aim: <met | missed | not set>, <the evidence>. New aim: <the aim>. Why: <the owner's reason, in their words>. Parked: <row IDs, or "none">.`
 
-On an older layout, add `Moved onto the Now block.` and the links kept from the removed phase intros.
+On an older layout, add `Moved onto the Now block.`, and the old stage's **What ships** and any **Not in it** text from the strategy, so the scope the owner wrote is kept.
 
 Then name the first ready task under **Now** (Rule 1, step 3) in one line.
