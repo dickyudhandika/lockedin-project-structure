@@ -1,7 +1,9 @@
 # TASKS — [FILL: project name]
 
 Execution queue. Rules: [`AGENTS.md`](AGENTS.md). Specs: [`docs/`](docs/README.md).
-**Newest first:** add each new task at the top of **Now**; move completed rows to **Done** at the bottom. Take the first `[ ]` task, top to bottom, whose **Needs** are all `[x]`; rows under **Parked** don't count. If its owner is not your lane, stop and hand off (Rule 1 in [`AGENTS.md`](AGENTS.md)). `Needs` ranges are inclusive.
+**Newest first:** add each new task at the top of **Now**; move completed rows immediately to the [task-history archive](docs/9-archive/tasks/README.md). Take the first `[ ]` task, top to bottom, whose **Needs** are all `[x]` in an archive; rows under **Parked** don't count. If its owner is not your lane, stop and hand off (Rule 1 in [`AGENTS.md`](AGENTS.md)). `Needs` ranges are inclusive.
+
+**Size limit:** after every write, if this file exceeds **24 KB or 250 lines**, move the oldest eligible **Recent activity** entries to the archive until it is below both limits. Never archive open, in-progress, blocked, or parked rows to satisfy the limit. The full archiving rules are in [`docs/9-archive/tasks/README.md`](docs/9-archive/tasks/README.md).
 
 **Now** names the one milestone the work serves and its **Aim**: one sentence the owner can answer yes or no on its date. The rows under it are the work that reaches it; there are no phases. Only the [`change-direction`](.claude/skills/change-direction/SKILL.md) skill changes the milestone or the aim (Rules 5 and 8). The stages a milestone comes from are the **Roadmap** in [`docs/0-strategy.md`](docs/0-strategy.md).
 
@@ -36,14 +38,10 @@ IDs are `<LANE><n>`, one counter per lane: `UI3`, `BACKEND12`, `OWNER2`, `CAPTIO
 
 _none_
 
-## Done
+## Recent activity
 
-_none_
+- 2026-12-13 SETUP OWNER: Added size-based task history: 24 KB / 250 lines active, 128 KB archives. Owner waived Rule 0 for this template-only edit; `SETUP.md` remains unfilled for adopting projects.
 
-## Log
+## History
 
-- YYYY-MM-DD SETUP OWNER: Project created from the project-structure template. First ready task: **OWNER1**.
-- 2026-11-30 SETUP OWNER: Queue order flipped to newest-first; new tasks go on top and completed rows move to **Done**.
-- 2026-12-03 SETUP OWNER: One **Now** stage in `docs/0-strategy.md`; new ideas are checked against it (Rule 5), every phase carries a `**For:**` line, and only the `change-direction` skill moves Now (Rule 8).
-- 2026-12-05 SETUP OWNER: Code tasks get a fresh review before `[x]` (Rule 9, `docs/5-review.md`), with REVIEW and ESCALATE rows in `SETUP.md` and one local commit per task.
-- 2026-12-07 SETUP OWNER: The milestone moves into `TASKS.md`: a **Now** block with a **Milestone** and a yes-or-no **Aim** with its date, and the rows that reach it directly under it. No phases, no `**For:**` lines, no side quests: an idea is `milestone`, `later`, or `new direction` (Rule 5). `docs/0-strategy.md` keeps only a dateless **Roadmap** of stages. Older layouts are listed by the check in `ADOPTION.md` and moved by one `change-direction` run.
+Completed tasks and older activity: [`docs/9-archive/tasks/`](docs/9-archive/tasks/README.md).

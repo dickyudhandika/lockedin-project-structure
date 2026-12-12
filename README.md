@@ -84,7 +84,7 @@ setup → idea → check against Now → plan → grill → tasks → build → 
 - **Grill**: the plan is stress-tested with the `grilling` skill (`/grill-me`) before it is `reviewed`.
 - **Tasks**: one row per item in `TASKS.md`, each owned by `UI`, `BACKEND`, an extra role from `SETUP.md`, or `OWNER` (human).
 - **Review**: a code task gets one local commit, then a fresh reviewer who sees the task and the diff, not the builder's explanation. Only findings with evidence block. A second block gets one attempt from a stronger model, then comes to you. If the reviewer can't be reached, a backup reviewer steps in, and the reviewer rechecks its passes later.
-- **Done**: `Done when` observed and review passed, row flagged `[x]`, one line in the Log.
+- **Done**: `Done when` observed and review passed, row flagged `[x]` and moved to the task-history archive, with one short line in Recent activity.
 
 ## What this is not
 
@@ -132,7 +132,7 @@ Start with `OWNER1` in `TASKS.md`, then `BACKEND1` to scaffold the stack. Every 
 
 - **Setup gate**: the agent confirms who runs each role before it touches anything, and re-asks when a new person inherits the repo.
 - **Lanes**: UI and BACKEND own different files; cross-lane needs go through `docs/4-contract-requests.md`.
-- **One task queue**: `TASKS.md`, newest first, with status markers `[ ]` `[~]` `[x]` `[!]`, a `Needs` chain, a **Parked** list, a **Done** archive, and a Log.
+- **One bounded task queue**: `TASKS.md`, newest first, with status markers `[ ]` `[~]` `[x]` `[!]`, a `Needs` chain, a **Parked** list, and short Recent activity. Completed rows and old activity move to numbered archives by file size.
 - **Ideas inbox**: `docs/1-ideas/`, owner's words verbatim, captured and never built directly.
 - **One milestone**: the **Now** block at the top of `TASKS.md` names the milestone and its aim, one yes-or-no sentence with a date, and the rows that reach it sit right under it, with no phases. `docs/0-strategy.md` keeps the dateless **Roadmap** the milestone comes from, and `change-direction` moves it on purpose.
 - **Grilled plans**: a plan is `draft` until a grilling session gives it a `Grilled` date.
@@ -147,7 +147,7 @@ Start with `OWNER1` in `TASKS.md`, then `BACKEND1` to scaffold the stack. Every 
 SETUP.md               # which agent + model run each role, filled per person, first
 AGENTS.md              # rules: setup, lanes, pre-flight, handoff, ideas, skills, direction, review, naming
 CLAUDE.md              # imports AGENTS.md so Claude Code and opencode read the same rules
-TASKS.md               # Now (milestone + aim) and its rows, Parked, Done, Log
+TASKS.md               # Now (milestone + aim), open rows, Parked, bounded Recent activity
 README.md              # replace with the project's own
 ADOPTION.md            # how to adopt this structure; template-only, delete after
 .gitignore
@@ -157,6 +157,7 @@ docs/
   2-plans/               # build scopes             (_template)
   3-features/            # one folder per feature   (_template/ with assets/)
   9-archive/             # finished one-off docs
+    tasks/               # completed rows + old activity; 24 KB active / 128 KB archives
   0-strategy.md          # evergreen: the bet, rules, dateless roadmap, risks, glossary
   3-features.md          # catalog, one short entry per feature
   4-contract-requests.md # UI → BACKEND asks
@@ -174,7 +175,7 @@ The full text is in [`AGENTS.md`](AGENTS.md).
 | **1 · Pre-flight** | Find your lane, read `TASKS.md`, take the first ready task, stop if it is not yours |
 | **2 · Stay in your lane** | Edit only your lane's files; cross-lane needs become a contract request or a queued task |
 | **3 · Plans are grilled** | A plan becomes tasks, one lane each, before any code |
-| **4 · Flag done** | After review passes: `[x]` and move to **Done**, a dated line in the Log, then run pre-flight again |
+| **4 · Flag done** | After review passes: `[x]` and move to the task-history archive, one short dated Recent activity line, then run pre-flight again |
 | **5 · Ideas are checked against Now** | Into `docs/1-ideas/`, then one question: for the milestone, later, or a new direction |
 | **6 · Skills live in one place** | `.claude/skills/<name>/SKILL.md`, nowhere else |
 | **7 · Delegate inside the session** | Use the harness's own delegation; open a new session only when asked |

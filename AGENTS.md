@@ -14,6 +14,7 @@ Project context for coding agents (Claude Code, opencode, etc.). Read this first
 ## Layout
 
 - `SETUP.md` — which agent and model run each role in this repo. Read by Rule 0 before anything else.
+- `TASKS.md` — the active queue and bounded Recent activity. Completed rows and older activity are in [`docs/9-archive/tasks/`](docs/9-archive/tasks/README.md), loaded only for dependency or history lookups.
 - `src/` — [FILL: what lives here; if a folder needs narrower rules, give it its own `AGENTS.md` and link it here].
 - `docs/` — single source of truth for product and strategy. **Read first when the question is "what should we build / how does it work / what does this term mean".** Structure: [`docs/README.md`](docs/README.md).
   - `docs/0-strategy.md` — concept, mechanics, playbook, risks, glossary, and the dateless **Roadmap** of stages (Rule 8). The milestone being worked on now is the **Now** block in `TASKS.md`.
@@ -34,7 +35,7 @@ Plans in `docs/` are specs. **Execution runs from [`TASKS.md`](TASKS.md)**, wher
 | **OWNER** | the human | [FILL: e.g. curation, pricing, legal, accounts, secrets]. Agents never execute these. |
 | **Extra roles** | their rows in [`SETUP.md`](SETUP.md) | What each row's **Owns** column says, e.g. `CAPTION` for captions and posts. |
 
-`docs/**`, `TASKS.md`, `README.md`, `SETUP.md`, `AGENTS.md`, `CLAUDE.md`, and tests are shared: update the docs/tests for your own change; never rewrite the other lane's tests to make them pass. A new dependency or config change is BACKEND's call — file a request. The owner can override any rule; record the exception in the `TASKS.md` Log.
+`docs/**`, `TASKS.md`, `README.md`, `SETUP.md`, `AGENTS.md`, `CLAUDE.md`, and tests are shared: update the docs/tests for your own change; never rewrite the other lane's tests to make them pass. A new dependency or config change is BACKEND's call — file a request. The owner can override any rule; record the exception in `TASKS.md` Recent activity.
 
 ### Rule 0 — Setup (before Rule 1)
 
@@ -50,7 +51,7 @@ The interview asks, per role: the agent, the model ID, the effort, the switch co
 
 1. **Who am I?** A session started by a review or escalation brief (Rule 9) takes that role and skips the rest of this rule; a matching model alone never makes you a reviewer. Otherwise find the lane row in `SETUP.md` whose agent and model match the ones you are running on — that row's role is your lane. No row matches → you are nobody for task work; stop and say: "`<ROLE>` work runs on `<agent>` + `<model>`. Switch with `<switch command>`." Non-task work — capturing an idea, editing docs, answering a question — runs on any agent.
 2. **Read `TASKS.md`.** If a task of yours is `[~]`, resume it.
-3. **Otherwise take the first `[ ]` task, top to bottom, whose `Needs` are all `[x]`.** The queue is newest-first, so that is the newest ready task. Rows under **Parked — not blocking** are not in the queue.
+3. **Otherwise take the first `[ ]` task, top to bottom, whose `Needs` are all `[x]` in the task-history archive.** The queue is newest-first, so that is the newest ready task. Rows under **Parked — not blocking** are not in the queue. Read only the archive entries needed to resolve dependencies.
 4. **Owner check.** If it is not yours, **stop before touching code**:
    > Next task is `<ID> <title>`, owned by `<ROLE>`. Run it in `<agent>` on `<model>` (`<switch command>`).
 
@@ -80,11 +81,12 @@ A plan stays `**Status:** reviewed` until all its tasks are `[x]`; then mark it 
 
 ### Rule 4 — Flag done so the next task can start
 
-Done means the task's **Done when** is true (tests pass, flow verified, evidence in the Log) and, for a task Rule 9 covers, a fresh review returned `pass`. Then, in the same session:
+Done means the task's **Done when** is true (tests pass, flow verified, evidence linked from Recent activity) and, for a task Rule 9 covers, a fresh review returned `pass`. Then, in the same session:
 
-1. `[~]` → `[x]` in `TASKS.md`, append `— done YYYY-MM-DD`, and move the row to **Done** at the bottom.
-2. Add one line to the **Log**: `YYYY-MM-DD <ID> <LANE>: <what changed, what the other lane must know>`.
-3. Run Rule 1 again. Yours → continue. Other lane → stop with the handoff message.
+1. `[~]` → `[x]`, append `— done YYYY-MM-DD`, and move the whole row to **Completed tasks** in the current [task-history archive](docs/9-archive/tasks/README.md).
+2. Add one short line to **Recent activity**: `YYYY-MM-DD <ID> <LANE>: <outcome>; <detail doc or commit>`. Reports and measurements belong in the linked doc, not nested activity bullets.
+3. Enforce the **24 KB / 250 lines** active-file limit by moving the oldest eligible activity to the archive. Never move open, in-progress, blocked, or parked rows; a `BACKUP: pass` awaiting REVIEW stays active. Archive files rotate at **128 KB**.
+4. Run Rule 1 again. Yours → continue. Other lane → stop with the handoff message.
 
 Never mark `[x]` if checks fail or a required review has not passed. Blocked outside your lane → `[!]` with the reason and stop.
 
@@ -140,7 +142,7 @@ Instructions.
 
 ### Rule 7 — Delegate inside the session
 
-When a task needs another role's agent or model, look it up in `SETUP.md` and delegate it inside the current session with the tool's own delegation (a subagent, a delegate task, or a worker) so the brief, the work and the evidence stay together, and say so in the reply ("delegated inside this session/thread"). Before you hand off, check what the harness can spawn; hand off only when that role's agent or model is not reachable, and name the missing piece. Open a separate session, thread or worktree only when the owner asks for one; if you replace one, say the old one is closed. A delegated task keeps its owner lane — the delegating agent does not edit the other lane's files — and the delegation is recorded in the `TASKS.md` Log.
+When a task needs another role's agent or model, look it up in `SETUP.md` and delegate it inside the current session with the tool's own delegation (a subagent, a delegate task, or a worker) so the brief, the work and the evidence stay together, and say so in the reply ("delegated inside this session/thread"). Before you hand off, check what the harness can spawn; hand off only when that role's agent or model is not reachable, and name the missing piece. Open a separate session, thread or worktree only when the owner asks for one; if you replace one, say the old one is closed. A delegated task keeps its owner lane — the delegating agent does not edit the other lane's files — and the delegation is recorded in `TASKS.md` Recent activity.
 
 ### Rule 8 — One milestone, changed on purpose
 
@@ -148,7 +150,7 @@ The **Now** block at the top of [`TASKS.md`](TASKS.md) names one **Milestone** a
 
 - **Only the [`change-direction`](.claude/skills/change-direction/SKILL.md) skill changes the Milestone or the Aim.** Run it when the owner says "change direction" or "new milestone", when an idea's verdict is `new direction`, or when the owner asks to set an empty milestone.
 - **A row's place says what it serves.** Rows under **Now** serve the milestone; rows under **Parked — not blocking** wait. There are no phases. A row can help the milestone without counting toward the aim; the aim alone says when the milestone is done.
-- **Changing direction never deletes work.** Open rows that no longer serve the new milestone move, unchanged, to **Parked — not blocking**, and the change is one `DIRECTION` line in the Log that says whether the old aim was met.
+- **Changing direction never deletes work.** Open rows that no longer serve the new milestone move, unchanged, to **Parked — not blocking**, and the change is one short `DIRECTION` line in Recent activity that says whether the old aim was met. Completed rows and older direction lines may live in the task-history archive.
 
 ### Rule 9 — Code gets a fresh review before done
 
@@ -159,18 +161,18 @@ The session that builds a task never approves it. What blocks, the evidence it n
 **The loop.** The task stays `[~]` until it ends.
 
 1. **Build,** then run the checks under "Common commands" until they are green.
-2. **Commit locally:** this task's files only, staged by path, message starting with the task ID. Leave `TASKS.md` out, so the diff carries no account from the builder. Never push.
+2. **Commit locally:** this task's files only, staged by path, message starting with the task ID. Leave `TASKS.md` and the task-history archive out, so the diff carries no account from the builder. Never push.
 3. **Delegate a fresh REVIEW session** (Rule 7) with the brief in `docs/5-review.md`.
-4. `pass` → Rule 4. The `TASKS.md` update may be its own local commit.
+4. `pass` → Rule 4. The `TASKS.md` and task-history archive updates may be their own local commit.
 5. `block` → the builder fixes, runs the checks, commits, and a **new** REVIEW session checks.
 6. **Second `block`** → ESCALATE gets one fix attempt, briefed with the task row, the commits, and the open findings. For that attempt it may edit the files of the task's lane. It runs the checks and commits, then a new REVIEW session checks.
 7. **Still `block`** → `[!]`, with the open findings, for the owner.
 
 - **Owner decisions skip the queue.** A finding that needs a product choice, legal wording, or accepting a risk goes straight to the owner, at any step.
 - **Backup reviewer.** REVIEW can't be reached when its delegate fails to start, or ends with no verdict because of a usage limit, a sign-in problem, or an outage. Then delegate to BACKUP with the same brief. A `block` or a slow answer from REVIEW is no reason to switch, and BACKUP never stands in for ESCALATE. A BACKUP `block` counts as a round like any other. A BACKUP `pass` finishes the task (Rule 4) until REVIEW rechecks it.
-- **Recheck backup passes.** Before a session takes a task, it looks in the Log for a `BACKUP: pass` with no later `REVIEW:` line for that ID, and delegates each one to REVIEW with the same brief and commits. `pass` → log it. `block` → set the row back to `[ ]`, put the open findings in the Log, and tell the owner, at once if it is security, privacy, or data loss. If REVIEW still can't be reached, carry on and try next session.
-- **No reviewer, no done.** If the harness can reach neither REVIEW nor BACKUP, leave the task `[~]` and stop: "Review for `<ID>` runs on `<agent>` on `<model>` (`<switch command>`)." The builder never reviews its own work instead. The owner can waive a review for one task; record it in the Log.
-- **Log every round,** naming who reviewed: `YYYY-MM-DD <ID> <REVIEW | BACKUP>: <pass | block>, round <n>, <count> blocking, commits <first>..<last>`.
+- **Recheck backup passes.** Before a session takes a task, it looks in Recent activity for a `BACKUP: pass` with no later `REVIEW:` line for that ID, and delegates each one to REVIEW with the same brief and commits. A backup pass awaiting recheck is never pruned into an archive. `pass` → log it. `block` → restore the archived row under **Now** as `[ ]`, put one short findings line with a detail link in Recent activity, and tell the owner, at once if it is security, privacy, or data loss. If REVIEW still can't be reached, carry on and try next session.
+- **No reviewer, no done.** If the harness can reach neither REVIEW nor BACKUP, leave the task `[~]` and stop: "Review for `<ID>` runs on `<agent>` on `<model>` (`<switch command>`)." The builder never reviews its own work instead. The owner can waive a review for one task; record it in Recent activity.
+- **Log every round in one short Recent activity line,** naming who reviewed: `YYYY-MM-DD <ID> <REVIEW | BACKUP>: <pass | block>, round <n>, <count> blocking, commits <first>..<last>; <detail link if blocked>`.
 
 ## Naming
 

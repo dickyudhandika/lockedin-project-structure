@@ -15,7 +15,7 @@ Read `TASKS.md`, `docs/0-strategy.md`, and `docs/1-ideas/`. Show the owner, in o
 - **Open rows:** how many rows under **Now** are `[ ]`, `[~]`, or `[!]`, and the IDs of the blocked ones.
 - **Roadmap:** the stages in `docs/0-strategy.md`, and which one the milestone came from.
 - **Ideas waiting:** ideas whose verdict is `later` or `park`, or still empty.
-- **Last change:** the latest `DIRECTION` line in the Log, or "never".
+- **Last change:** the latest `DIRECTION` line in Recent activity. If it has been pruned, search numbered task-history archives newest-first, or say "never".
 
 **Older layout.** The project is on an older layout when any of these prints something:
 
@@ -26,7 +26,7 @@ grep -n '^\*\*Now:\*\*' docs/0-strategy.md
 
 Say so in the same message. Its old **Now** line and the gate in that stage's row are the starting point for step 2, and steps 3 and 4 move it onto the Now block.
 
-**First change only.** If the Log has no `DIRECTION` line yet and `docs/0-strategy.md` has a `**Came from:**` line (the research or bet the project started from), read the milestones or conclusions there now. They are a starting point for the Roadmap, not something to keep in sync: never read them again on a later run.
+**First change only.** If neither Recent activity nor the task-history archives have a `DIRECTION` line and `docs/0-strategy.md` has a `**Came from:**` line (the research or bet the project started from), read the milestones or conclusions there now. They are a starting point for the Roadmap, not something to keep in sync: never read them again on a later run.
 
 ## 2. Grill the new milestone
 
@@ -54,7 +54,7 @@ Stop when the owner confirms you share the same picture.
 
 **Older layout.** Also, in the same session:
 
-- In `docs/0-strategy.md`, rename "Stages and gates" to "Roadmap", keep one row per stage with what it proves and no dates or gates, and delete the `**Now:**` line. The old gate of the stage you are moving off goes into the Log line in step 5.
+- In `docs/0-strategy.md`, rename "Stages and gates" to "Roadmap", keep one row per stage with what it proves and no dates or gates, and delete the `**Now:**` line. The old gate of the stage you are moving off goes into the DIRECTION line in step 5.
 - In `TASKS.md`, add `## Now` with the two lines above the first phase, and replace the header line about phases (`**Every phase says who it serves:**`) with the **Now** line from the template header.
 
 ## 4. Sort the open rows
@@ -68,17 +68,17 @@ The owner changes any line, then confirms. Then:
 
 - **Kept rows** stay under **Now**. From phases, they move under **Now** in the order they had, newest first.
 - **Parked rows** move under **Parked — not blocking**, unchanged, beneath a heading `### Parked YYYY-MM-DD: <the milestone they served, or "unsorted">`. A later direction change can move them back up the same way.
-- **What is left of each phase** once its open rows have moved, its heading, intro and `[x]` rows, moves to **Done** unchanged, as history: the heading becomes `###` (and a `###` inside it becomes `####`), and its `**For:**` line goes. A phase with nothing left but its heading goes entirely.
+- **What is left of each phase** once its open rows have moved, its heading, intro and `[x]` rows, moves to **Completed tasks** in the current task-history archive unchanged: the heading becomes `###` (and a `###` inside it becomes `####`), and its `**For:**` line goes. A phase with nothing left but its heading goes entirely. Follow the archive's 128 KB rotation rule.
 - **Ideas:** rows from an idea whose verdict was `new direction`, and that led to this run, go under **Now**.
 
-Never delete a row, and never change a row's text or ID. Leave `[~]` rows under **Now** unless the owner says otherwise. If two open rows share an ID, show both and ask the owner which one stays open; mark the other `[x]` with its reason, without changing its text.
+Never delete a row, and never change a row's text or ID. Leave `[~]` rows under **Now** unless the owner says otherwise. If two open rows share an ID, show both and ask the owner which one stays open; mark the other `[x]` with its reason, without changing its text, and move it to **Completed tasks** in the current archive.
 
 ## 5. Log it
 
-Add one line to the **Log** in `TASKS.md`, the same way Rule 4 does:
+Add one short line to **Recent activity** in `TASKS.md`, the same way Rule 4 does:
 
-`YYYY-MM-DD DIRECTION OWNER: <old milestone, or "not set"> → <new milestone>. Old aim: <met | missed | not set>, <the evidence>. New aim: <the aim>. Why: <the owner's reason, in their words>. Parked: <row IDs, or "none">.`
+`YYYY-MM-DD DIRECTION OWNER: <old milestone, or "not set"> → <new milestone>. Old aim: <met | missed | not set>. Why: <the owner's short reason>. Parked: <row IDs, or "none">.`
 
-On an older layout, add `Moved onto the Now block.`, and the old stage's **What ships** and any **Not in it** text from the strategy, so the scope the owner wrote is kept.
+Keep the aim, evidence, and any longer owner explanation in the plan or feature doc and link it from the line when needed. On an older layout, add `Moved onto the Now block.` Preserve the old stage's **What ships** and **Not in it** text in its plan or the task-history archive, so the scope the owner wrote is kept without growing the active file. Then apply the active-file size rule in `docs/9-archive/tasks/README.md`.
 
 Then name the first ready task under **Now** (Rule 1, step 3) in one line.

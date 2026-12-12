@@ -7,7 +7,7 @@
 
 **Grilled:** — *(set to YYYY-MM-DD after a grilling session with the owner; required before `reviewed`)*
 
-**Execution:** tracked in [`TASKS.md`](../../TASKS.md). This doc stays `reviewed` until every task split from it is `[x]`.
+**Execution:** open work is tracked in [`TASKS.md`](../../TASKS.md); completed rows move to its [task-history archive](../9-archive/tasks/README.md). This doc stays `reviewed` until every task split from it is `[x]`.
 
 ---
 

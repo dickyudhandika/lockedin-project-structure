@@ -131,6 +131,13 @@ To move one, in one commit:
 2. In `AGENTS.md`, replace Rules 5 and 8 and Rule 3 step 3, the `docs/0-strategy.md` line under **Layout**, and the `change-direction` row in the must-use skills table. Add the Parked sentence to Rule 1 step 3 if it is missing. Keep your own rule numbers if they differ.
 3. Run the `change-direction` skill once with the owner. It sees the older layout, sets the **Milestone** and **Aim** (the old Now stage and its gate are the starting point), writes the **Now** block, moves every open row out of the phases into **Now** or **Parked**, turns "Stages and gates" into a dateless **Roadmap**, and logs the move.
 
+### Before bounded task history
+
+1. Copy `docs/9-archive/tasks/README.md` and update the queue, close, direction, and review rules in `AGENTS.md` from the current template.
+2. Move every completed row from `TASKS.md` into `docs/9-archive/tasks/001.md` under **Completed tasks**. Preserve the rows and any useful headings; delete nothing.
+3. Replace **Done** and **Log** with **Recent activity** and **History**. Keep only activity that fits the 24 KB / 250-line active-file limit, and move the rest into `001.md` under **Activity**. A `BACKUP: pass` awaiting REVIEW stays active.
+4. Rotate subsequent archives by size at 128 KB, not by month. An archived `[x]` task satisfies every `Needs` reference to its ID.
+
 ## Both paths end here
 
 ```text
@@ -142,6 +149,8 @@ To move one, in one commit:
 [ ] dev / test / build commands were copied from CI and run once
 [ ] docs/0-strategy.md describes the product that exists (or will exist)
 [ ] TASKS.md has a Now block (Milestone and Aim, or — until the first change-direction run) and no ## Phase headings
+[ ] TASKS.md has bounded Recent activity, no Done section, and a link to docs/9-archive/tasks/
+[ ] completed rows are archived and TASKS.md is below 24 KB and 250 lines, unless open work alone exceeds the limit
 [ ] docs/0-strategy.md has a dateless Roadmap and no Now line
 [ ] the first ready row in TASKS.md is real work, not a placeholder
 [ ] docs/3-features.md matches what actually ships

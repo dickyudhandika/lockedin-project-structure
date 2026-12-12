@@ -36,9 +36,9 @@ anyone       owner/BACKEND     docs/2-plans     TASKS.md
    - **Task IDs** — the `TASKS.md` rows split from that plan.
    - **Decided on** — the date.
 3. **Plan.** A `milestone` or `build` verdict gets a doc in [`../2-plans/`](../2-plans/) that links back to the idea. A `new direction` verdict runs the `change-direction` skill first (Rule 8).
-4. **Tasks.** The plan is split by lane into [`TASKS.md`](../../TASKS.md) (Rule 3 in `AGENTS.md`). The idea becomes `[x] done` when those tasks are `[x]`.
+4. **Tasks.** The plan is split by lane into [`TASKS.md`](../../TASKS.md) (Rule 3 in `AGENTS.md`). The idea becomes `[x] done` when those tasks are `[x]` in the task-history archive.
 
-Done and dropped ideas stay in this folder: plans and the task Log refer to them by ID, so moving them would break the trail.
+Done and dropped ideas stay in this folder: plans and the task history refer to them by ID, so moving them would break the trail.
 
 ## Writing a good idea
 
