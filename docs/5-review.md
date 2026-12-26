@@ -15,12 +15,12 @@ The standard for the fresh review in Rule 9 of [`AGENTS.md`](../AGENTS.md), whic
 - **No evidence, no block.** Without it a finding is a note. Notes never block: style, "could be cleaner", ideas outside the task, risks with no scenario.
 - **Writing a problem down does not clear it.** A "known limit" in a doc or a comment still blocks unless the owner accepted it, with a Recent activity line saying so.
 - **Judgement rules block only on a clear case.** "Tap targets are at least 44px" can be checked. For a rule like "friendly tone", quote the line that plainly breaks it, or make it a note. Write project rules so they can be checked.
-- **Older problems do not block.** A problem the task did not add or make worse is listed apart. The builder queues it as a task for its lane, and tells the owner at once if it is security, privacy, or data loss.
+- **Older problems do not block.** A problem the task did not add or make worse is listed apart. The main thread queues it as a task for its lane, and tells the owner at once if it is security, privacy, or data loss.
 - **What cannot be verified is said, not guessed.** A check that needs a deploy, a device, or an account the reviewer may not use is listed under "Not verified". It is neither a pass nor a block on its own.
 
 ## Reviewer brief
 
-The builder sends this and nothing that argues its own case: no summary of the work and no reasons. The only thing quoted from Recent activity or its archive is what the owner accepted.
+The main thread sends this and nothing that argues the builder's case: no summary of the work and no reasons. The only thing quoted from Recent activity or its archive is what the owner accepted.
 
 ```text
 You are REVIEW for task <ID>. You did not build it. This brief is your whole job: skip Rule 1, take no tasks, start no other agents.
@@ -41,6 +41,7 @@ If nothing blocks, say pass. Do not invent findings.
 
 ```text
 Verdict: pass | block
+Model: <the model you ran on>
 Blocking: <blocker #> · <file:line> · <problem> · <evidence> · <ran it | read only> · <fix direction>
 Older problems: <one line each>
 Notes: <five at most>

@@ -1,7 +1,13 @@
 # TASKS — [FILL: project name]
 
 Execution queue. Rules: [`AGENTS.md`](AGENTS.md). Specs: [`docs/`](docs/README.md).
-**Newest first:** add each new task at the top of **Now**; move completed rows immediately to the [task-history archive](docs/9-archive/tasks/README.md). Take the first `[ ]` task, top to bottom, whose **Needs** are all `[x]` in an archive; rows under **Parked** don't count. If its owner is not your lane, stop and hand off (Rule 1 in [`AGENTS.md`](AGENTS.md)). `Needs` ranges are inclusive.
+**Newest first:** add each new task at the top of **Now**; move completed rows immediately to the [task-history archive](docs/9-archive/tasks/README.md). Take the first `[ ]` task, top to bottom, whose **Needs** are all `[x]` in an archive; rows under **Parked** don't count. `Needs` ranges are inclusive.
+
+> **Every task starts in a fresh agent. Never build one in the main thread.**
+> - **T3 Code** (you can reach a `delegate_task` tool, whichever agent you are): start it with `delegate_task`, not your own sub-agents. It can be hidden; Rule 7 says how to find it.
+> - **Any other tool:** use its sub-agent feature, with the role's own sub-agent file.
+>
+> Use the agent and model in the lane's [`SETUP.md`](SETUP.md) row, and a new agent for each task. The main thread only picks the task, sends the brief, runs the review, and updates this file (Rules 1 and 7 in [`AGENTS.md`](AGENTS.md)). A tiny wording or visual change asked for in chat needs no row; the main thread makes it directly.
 
 **Size limit:** after every write, if this file exceeds **24 KB or 250 lines**, move the oldest eligible **Recent activity** entries to the archive until it is below both limits. Never archive open, in-progress, blocked, or parked rows to satisfy the limit. The full archiving rules are in [`docs/9-archive/tasks/README.md`](docs/9-archive/tasks/README.md).
 
@@ -42,6 +48,7 @@ _none_
 
 - 2026-12-13 SETUP OWNER: Added size-based task history: 24 KB / 250 lines active, 128 KB archives. Owner waived Rule 0 for this template-only edit; `SETUP.md` remains unfilled for adopting projects.
 - 2026-12-13 SETUP OWNER: Set template 1.1.0 with a version pointer, manifest, `update-template` skill and release migrations; details in `docs/6-template-updates.md`.
+- 2026-12-26 SETUP OWNER: Every task now starts in a fresh agent (`delegate_task` in T3 Code, sub-agents elsewhere); one task at a time; tiny chat changes stay in the main thread; `change-direction` ends by recommending `/goal`. Rules 0, 1, 2, 3, 4, 5, 7 and 9 in `AGENTS.md`. Released as template 1.2.0; details in `docs/6-template-updates.md`.
 
 ## History
 

@@ -139,14 +139,14 @@ The full release procedure is in `docs/6-template-updates.md` and the `update-te
 2. Move every completed row from `TASKS.md` into `docs/9-archive/tasks/001.md` under **Completed tasks**. Preserve the rows and any useful headings; delete nothing.
 3. Replace **Done** and **Log** with **Recent activity** and **History**. Keep only activity that fits the 24 KB / 250-line active-file limit, and move the rest into `001.md` under **Activity**. A `BACKUP: pass` awaiting REVIEW stays active.
 4. Rotate subsequent archives by size at 128 KB, not by month. An archived `[x]` task satisfies every `Needs` reference to its ID.
-5. Copy `docs/6-template-updates.md`, `.template-manifest.json`, `.claude/skills/update-template/`, and `.template-upstream.json` with `"version": "1.1.0"`.
+5. Copy `docs/6-template-updates.md`, `.template-manifest.json`, `.claude/skills/update-template/`, and `.template-upstream.json` with `"version": "1.1.0"`. Then follow each later migration in that file, in order.
 
 ## Both paths end here
 
 ```text
 [ ] grep -rn "\[FILL" SETUP.md AGENTS.md docs/ returns nothing
 [ ] SETUP.md Confirmed by names you, and every agent in it lists the grilling skill
-[ ] a delegated REVIEW session has been started once from each lane's agent
+[ ] the main thread has started a fresh agent once for each role in SETUP.md (delegate_task in T3 Code, sub-agents elsewhere)
 [ ] TASKS.md title and Queue source are filled
 [ ] AGENTS.md lanes match real folders, and every folder has one lane
 [ ] dev / test / build commands were copied from CI and run once

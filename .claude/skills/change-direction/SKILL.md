@@ -5,7 +5,7 @@ description: "Change the project's milestone on purpose: show where the project 
 
 # change-direction
 
-The **Now** block at the top of `TASKS.md` names the one milestone the work serves and its **Aim**. This skill is the only way either changes (Rule 8 in `AGENTS.md`). Run the five steps in order, in one session, with the owner. Write no code.
+The **Now** block at the top of `TASKS.md` names the one milestone the work serves and its **Aim**. This skill is the only way either changes (Rule 8 in `AGENTS.md`). Run the six steps in order, in one session, with the owner. Write no code.
 
 ## 1. Show where the project stands
 
@@ -81,4 +81,17 @@ Add one short line to **Recent activity** in `TASKS.md`, the same way Rule 4 doe
 
 Keep the aim, evidence, and any longer owner explanation in the plan or feature doc and link it from the line when needed. On an older layout, add `Moved onto the Now block.` Preserve the old stage's **What ships** and **Not in it** text in its plan or the task-history archive, so the scope the owner wrote is kept without growing the active file. Then apply the active-file size rule in `docs/9-archive/tasks/README.md`.
 
-Then name the first ready task under **Now** (Rule 1, step 3) in one line.
+## 6. Recommend how to run it
+
+Name the first ready task under **Now** (Rule 1, step 3) in one line. Then recommend one next step:
+
+- **No ready agent task under Now** (none at all, or only `OWNER` rows): name what comes first, a plan to grill and split into tasks (Rule 3) or the `OWNER` task. Say that a `/goal` command comes after that. Do not show it yet.
+- **One ready agent task or more:** give the owner this command to paste. `/goal` is a command only the owner can start, so never claim it is running.
+
+  ```text
+  /goal No [ ] or [~] agent row is left under Now in TASKS.md. Follow AGENTS.md: one task at a time, a fresh agent per task, review passed before done. After each task, show the rows still open. Stop when the next step needs the owner, a task is [!], or 5 tasks are done.
+  ```
+
+  Add one line: "`/goal` is built into Claude Code, Codex and opencode. In a tool without it, or in opencode inside T3 Code, paste the same text without `/goal`." There, opencode's `/goal` can't see `delegate_task` agents: it asks "done yet?" every few seconds until its 50-round limit pauses it. T3 Code wakes the main thread when an agent finishes, so the plain text is enough. Never create a skill or command named `goal`; it would clash with the built-in one. If more than 5 agent tasks are open, also say to start a new main thread and paste it again after each 5, so the thread stays short.
+
+Never suggest `/goal` for this skill, a grilling session, or the setup interview: they need the owner's answers.

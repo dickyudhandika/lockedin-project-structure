@@ -1,10 +1,43 @@
 # SETUP — who runs each role
 
-Every person runs this project with different tools. This file records which coding agent and which model run each role in **this** repo. It is the only place a model or agent is named; every other doc says "the UI role" or "the BACKEND role" and reads the details from here.
+Every person runs this project with different tools. This file records which coding agent and which model run each role in **this** repo. Apart from the sub-agent files below, it is the only place a model or agent is named; every other doc says "the UI role" or "the BACKEND role" and reads the details from here.
 
 **Confirmed by:** [FILL: `git config user.name`], [FILL: YYYY-MM-DD]
 
 Rule 0 in [`AGENTS.md`](AGENTS.md) runs the setup interview with the [`grilling`](.claude/skills/grilling/SKILL.md) skill whenever a cell below says `[FILL`, the person at the keyboard is not the one in **Confirmed by**, or the work needs a role that is not listed here.
+
+## How a role starts
+
+Every task in [`TASKS.md`](TASKS.md) runs in a **fresh agent**, started from the main thread with the agent, model and effort in the role's row below. In **T3 Code**, use `delegate_task`; you are in T3 Code whenever you can reach that tool, even as opencode or Claude Code (Rule 7 says how to find it). In any other tool, use its sub-agent feature with one file per role (below). The **switch command** is only for when the main thread can't start that agent or model itself. The brief and the limits are Rule 7 in [`AGENTS.md`](AGENTS.md).
+
+**Outside T3 Code only:** a sub-agent runs on the main thread's model unless its own file names one. For each role that runs in Claude Code or opencode, create a file named after the role in lowercase, with the model and effort from the tables below. Change both when a model changes; this file wins if they differ. T3 Code users skip this.
+
+`.claude/agents/backend.md` (Claude Code):
+
+```md
+---
+name: backend
+description: "Builds one BACKEND task from a brief."
+model: <Model ID>
+effort: <Effort>
+---
+
+Follow the brief you are given and AGENTS.md.
+```
+
+`.opencode/agents/backend.md` (opencode):
+
+```md
+---
+description: "Builds one BACKEND task from a brief."
+mode: subagent
+model: <Model ID>#<Effort>
+---
+
+Follow the brief you are given and AGENTS.md.
+```
+
+Leave out the effort where a role has none.
 
 ## Required roles
 
@@ -35,4 +68,4 @@ Any work that is not UI, BACKEND or OWNER needs its own role here **before** any
 |---|---|---|---|---|---|---|
 | **CAPTION** | Captions, cover lines, posts, on-screen words | `<copy-skill>` | opencode | `ollama-cloud/minimax-m3` | — | `opencode -m ollama-cloud/minimax-m3` |
 
-A role name is one uppercase word. Its tasks are numbered like any lane (`CAPTION1`, `CAPTION2`, …), and Rule 1 checks the running agent and model against its row.
+A role name is one uppercase word. Its tasks are numbered like any lane (`CAPTION1`, `CAPTION2`, …), and Rule 1 looks up its row to know which agent and model to start.

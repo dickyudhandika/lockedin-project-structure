@@ -35,7 +35,7 @@ When the project is unversioned, use the release migration and the manifest's `m
 
 - **replace:** copy the named file or folder from the target release.
 - **merge:** read the template and project versions, then carry the template rule across while keeping the project's rule numbers, lane names and local additions.
-- **migrate:** follow the release migration step by step. Never copy a template `TASKS.md`, task archive, strategy or feature doc over the project's.
+- **migrate:** follow the release migration step by step. Never copy a template `TASKS.md`, `SETUP.md`, task archive, strategy or feature doc over the project's.
 - **never:** leave untouched. If a shared file is not listed, ask the owner instead of guessing.
 
 Preserve every open, in-progress, blocked and parked task. Completed rows are moved, never deleted. Keep a `BACKUP: pass` awaiting REVIEW in Recent activity.

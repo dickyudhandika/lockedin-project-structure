@@ -69,20 +69,21 @@ Built from real projects, not from a whiteboard.
 The template connects three parts:
 
 1. **`SETUP.md`**: records which agent and model run each role (UI, BACKEND, REVIEW, BACKUP, ESCALATE, and any extra role). The agent reads it first and runs a setup interview when a cell is blank.
-2. **`AGENTS.md` + `TASKS.md`**: the rules and the queue. Each task has exactly one owner lane, and handoffs between lanes are explicit.
+2. **`AGENTS.md` + `TASKS.md`**: the rules and the queue. Each task has exactly one owner lane, and each one is built by a fresh agent, not by the main thread.
 3. **`docs/`**: ideas, plans, and features, each in its own folder with its own status.
 
 ```text
-setup → idea → check against Now → plan → grill → tasks → build → fresh review → done
+setup → idea → check against Now → plan → grill → tasks → build in a fresh agent → fresh review → done
 ```
 
 - **Setup**: before anything else, the agent asks which agent and model you use for UI (your frontier model) and for BACKEND (your cheap model), and writes them to `SETUP.md`. Any other role, e.g. `CAPTION`, is set up the same way the first time it is needed.
 - **Idea**: the owner's words, captured in `docs/1-ideas/`, never built directly.
 - **Check against Now**: the agent asks the owner once, "Is this for **Now**?", the one milestone named at the top of `TASKS.md`. The verdict is `milestone`, `later`, or `new direction`.
-- **Change direction**: the `change-direction` skill is the only way the milestone and its aim move. It shows where the project stands, grills the new milestone until its aim can be answered yes or no on a date, writes the **Now** block, and parks open rows that no longer fit. If the project grew out of research or a bet kept elsewhere, put `**Came from:** <path or link>` under the strategy title; the first direction change reads it once, and nothing syncs after.
+- **Change direction**: the `change-direction` skill is the only way the milestone and its aim move. It shows where the project stands, grills the new milestone until its aim can be answered yes or no on a date, writes the **Now** block, and parks open rows that no longer fit. It ends by recommending a ready-to-paste `/goal` command (built into Claude Code, Codex and opencode) once there are tasks to run. If the project grew out of research or a bet kept elsewhere, put `**Came from:** <path or link>` under the strategy title; the first direction change reads it once, and nothing syncs after.
 - **Plan**: `docs/2-plans/`, ends with its work split by lane.
 - **Grill**: the plan is stress-tested with the `grilling` skill (`/grill-me`) before it is `reviewed`.
 - **Tasks**: one row per item in `TASKS.md`, each owned by `UI`, `BACKEND`, an extra role from `SETUP.md`, or `OWNER` (human).
+- **Build**: the main thread starts a new agent for each task, with a brief instead of the chat history. In T3 Code that is `delegate_task`; in any other tool, its sub-agent feature. A tiny wording or visual change asked for in chat is made directly.
 - **Review**: a code task gets one local commit, then a fresh reviewer who sees the task and the diff, not the builder's explanation. Only findings with evidence block. A second block gets one attempt from a stronger model, then comes to you. If the reviewer can't be reached, a backup reviewer steps in, and the reviewer rechecks its passes later.
 - **Done**: `Done when` observed and review passed, row flagged `[x]` and moved to the task-history archive, with one short line in Recent activity.
 
@@ -115,7 +116,7 @@ This lists the pitch, stack, lane ownership, and strategy cells that are still e
 
 ### 4. Work the queue
 
-Start with `OWNER1` in `TASKS.md`, then `BACKEND1` to scaffold the stack. Every later idea goes through `docs/1-ideas/` → `docs/2-plans/` → `TASKS.md` before any code.
+Start with `OWNER1` in `TASKS.md`, then `BACKEND1` to scaffold the stack. Every later idea goes through `docs/1-ideas/` → `docs/2-plans/` → `TASKS.md` before any code. The main thread hands each task to a fresh agent: `delegate_task` in T3 Code, sub-agents in any other tool.
 
 > **Already have a repo?** Copy the files in without overwriting yours and merge the rules into your `AGENTS.md`. Both paths, in order, are in [`ADOPTION.md`](ADOPTION.md). Delete it once your queue is running.
 
@@ -124,7 +125,7 @@ Start with `OWNER1` in `TASKS.md`, then `BACKEND1` to scaffold the stack. Every 
 | Component | Requirements |
 |-----------|-------------|
 | **Repo** | Any git repo, new or existing |
-| **Coding agent** | One that reads `AGENTS.md` and `.claude/skills/`, such as Claude Code or opencode |
+| **Coding agent** | One that reads `AGENTS.md` and `.claude/skills/`, such as Claude Code or opencode, and can start sub-agents. [T3 Code](https://t3.codes) works through `delegate_task` |
 | **Models** | One frontier model for UI and one cheaper model for BACKEND (they can be the same model); a reviewer and an escalation model, ideally not the one that built the task |
 | **Owner** | A human for `OWNER` tasks: accounts, secrets, pricing, curation |
 
@@ -140,7 +141,7 @@ Start with `OWNER1` in `TASKS.md`, then `BACKEND1` to scaffold the stack. Every 
 - **Skills**: `.claude/skills/` ships `grilling`, `grill-me`, `change-direction`, and `update-template`; one folder per skill, read by every agent.
 - **Template updates**: `.template-upstream.json` records a project's version, `.template-manifest.json` declares file treatment, and `docs/6-template-updates.md` plus the `update-template` skill apply one release on its own branch.
 - **Naming conventions**: one format for tasks, files, CSS, API paths, tables, env vars, and JSON keys.
-- **Delegation inside the session**: when a task needs another role's model, the agent delegates in place instead of opening a new session.
+- **A fresh agent per task**: the main thread picks and records; a new agent with an empty context builds, on the model in `SETUP.md`, inside the same session.
 
 ### What you get
 
@@ -176,13 +177,13 @@ The full text is in [`AGENTS.md`](AGENTS.md).
 | Rule | What it says |
 |------|--------------|
 | **0 · Setup** | Read `SETUP.md`. Blank cell, new person, or missing role → run the setup interview first |
-| **1 · Pre-flight** | Find your lane, read `TASKS.md`, take the first ready task, stop if it is not yours |
+| **1 · Pre-flight** | Read `TASKS.md`, take the first ready task, start its lane's agent, stop if you can't reach it |
 | **2 · Stay in your lane** | Edit only your lane's files; cross-lane needs become a contract request or a queued task |
 | **3 · Plans are grilled** | A plan becomes tasks, one lane each, before any code |
 | **4 · Flag done** | After review passes: `[x]` and move to the task-history archive, one short dated Recent activity line, then run pre-flight again |
 | **5 · Ideas are checked against Now** | Into `docs/1-ideas/`, then one question: for the milestone, later, or a new direction |
 | **6 · Skills live in one place** | `.claude/skills/<name>/SKILL.md`, nowhere else |
-| **7 · Delegate inside the session** | Use the harness's own delegation; open a new session only when asked |
+| **7 · Fresh agent per task** | `delegate_task` in T3 Code, sub-agents elsewhere; the main thread only makes tiny wording or visual changes; one task at a time; open a new session only when asked |
 | **8 · One milestone** | The **Now** block in `TASKS.md`: a milestone, a yes-or-no aim with a date, its rows; only `change-direction` moves it; parked work is never deleted |
 | **9 · Fresh review** | The builder never approves its own code; block → fix → new reviewer → one escalation → owner |
 

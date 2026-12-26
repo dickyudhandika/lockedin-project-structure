@@ -48,6 +48,23 @@ This release bounds `TASKS.md` by size. Nothing is deleted.
 
 The first project gets the update alone. Only after its checks pass and the owner approves the diff should the same procedure run across other projects.
 
+## Migration 1.2.0 — fresh agent per task
+
+Every task in `TASKS.md` is now built by a new agent, never by the main thread. No task row moves or changes. Finish or hand back any `[~]` task before you start.
+
+Find each rule by its heading, not its number: projects number them differently. Where the template text says "Rule 7" or "Rule 9", write the project's own number. Keep the project's lane names, extra roles and owner decisions, such as review being turned off.
+
+1. **`AGENTS.md`, the delegation rule.** Replace "Delegate inside the session" with the template's "Every task starts in a fresh agent". If the project has no such rule, add it under the next free number. If it has its own version, such as one lane's pass, keep what is specific to the project below the new text.
+2. **`AGENTS.md`, the other rules.** Reconcile setup, pre-flight, lanes, plans, flag done, ideas and review with the template, plus the two sub-agent folders under **Layout**. The main thread picks tasks, sends briefs and keeps `TASKS.md`; the builder's agent builds and commits.
+3. **`TASKS.md`.** Add the template's "Every task starts in a fresh agent" note under the **Newest first** line, and drop that line's "If its owner is not your lane, stop and hand off" sentence. Touch nothing else but Recent activity.
+4. **`SETUP.md`.** Add the template's **How a role starts** section above **Required roles**, and reconcile the sentences around it. Never change a filled cell, an extra role or **Confirmed by**.
+5. **Sub-agent files.** Only if the owner runs tasks outside T3 Code: create one file per role from the examples in `SETUP.md`, with the model and effort from its row. Ask if you don't know.
+6. **`docs/5-review.md` and `change-direction`.** Reconcile who sends the brief, the `Model:` line in the verdict, and step 6 with the `/goal` command. Never create a skill or command named `goal`.
+7. **Check it.** From a new main thread, start one agent for each role in `SETUP.md` and ask only which model it runs on. Each must match its row. If one can't be started, tell the owner.
+8. Write `"version": "1.2.0"` to `.template-upstream.json`.
+
+Stop and ask the owner if a project rule says the main thread should build a task itself.
+
 ## Batch updates
 
 The Now board detects all active projects and starts one guided update per project. A batch means **detect all, prepare selected, review each**. There is no update-all-and-push path.
@@ -66,4 +83,5 @@ Never reuse a version or rewrite a published migration. A project that skipped r
 
 | Version | Released | Summary |
 |---|---|---|
+| `1.2.0` | 2026-12-26 | Every task starts in a fresh agent; tiny chat changes stay in the main thread; `change-direction` ends with a `/goal` command. |
 | `1.1.0` | 2026-12-13 | Size-based task history archives; bounded `TASKS.md`; archive-aware dependencies and reviews. |

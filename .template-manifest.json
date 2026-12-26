@@ -1,9 +1,9 @@
 {
   "repository": "dickyudhandika/lockedin-project-structure",
-  "version": "1.1.0",
-  "released": "2026-12-13",
-  "summary": "Size-based task history: completed rows and old activity move to numbered archives; TASKS.md stays below 24 KB or 250 lines.",
-  "migration": "docs/6-template-updates.md#migration-110--task-history",
+  "version": "1.2.0",
+  "released": "2026-12-26",
+  "summary": "Every task in TASKS.md starts in a fresh agent: delegate_task in T3 Code, sub-agents elsewhere. A new milestone ends with a ready-to-paste /goal command.",
+  "migration": "docs/6-template-updates.md#migration-120--fresh-agent-per-task",
   "paths": {
     "replace": [
       ".claude/skills/update-template/SKILL.md",
@@ -22,11 +22,11 @@
     ],
     "migrate": [
       "TASKS.md",
+      "SETUP.md",
       ".template-upstream.json",
       "docs/9-archive/tasks/001.md"
     ],
     "never": [
-      "SETUP.md",
       "README.md",
       "ADOPTION.md",
       "docs/0-strategy.md",

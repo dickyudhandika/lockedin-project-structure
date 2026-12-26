@@ -24,6 +24,7 @@ Project context for coding agents (Claude Code, opencode, etc.). Read this first
   - `docs/5-review.md` — what blocks a task in review, and the reviewer brief (Rule 9).
   - `docs/6-template-updates.md` — how this project takes an upstream template release, its file treatment and migrations. The project's current version is in `.template-upstream.json`.
 - `.claude/skills/` — project skills, one folder each; read by Claude Code and opencode (Rule 6).
+- `.claude/agents/`, `.opencode/agents/` — one sub-agent file per role, only for people who run tasks outside T3 Code (Rule 7).
 
 ## Lanes — the frontier model builds UI, the cheap model builds the backend
 
@@ -46,18 +47,20 @@ Read [`SETUP.md`](SETUP.md). Stop all work and run the setup interview with the 
 - `git config user.name` is not the name in **Confirmed by** — a new person inherited someone else's models;
 - the work needs a role that is not in `SETUP.md` (e.g. captions with no `CAPTION` row). Never hand it to UI or BACKEND instead.
 
-The interview asks, per role: the agent, the model ID, the effort, the switch command, and for an extra role what it owns and which skill it must load. Write the answers into `SETUP.md`, set **Confirmed by** to the current `git config user.name` and today's date, log it in `TASKS.md`, then continue with Rule 1.
+The interview asks, per role: the agent, the model ID, the effort, the switch command, and for an extra role what it owns and which skill it must load. Write the answers into `SETUP.md`, create the role's sub-agent file if tasks run outside T3 Code (Rule 7), set **Confirmed by** to the current `git config user.name` and today's date, log it in `TASKS.md`, then continue with Rule 1.
 
 ### Rule 1 — Pre-flight (before any work)
 
-1. **Who am I?** A session started by a review or escalation brief (Rule 9) takes that role and skips the rest of this rule; a matching model alone never makes you a reviewer. Otherwise find the lane row in `SETUP.md` whose agent and model match the ones you are running on — that row's role is your lane. No row matches → you are nobody for task work; stop and say: "`<ROLE>` work runs on `<agent>` + `<model>`. Switch with `<switch command>`." Non-task work — capturing an idea, editing docs, answering a question — runs on any agent.
-2. **Read `TASKS.md`.** If a task of yours is `[~]`, resume it.
+1. **Who am I?** A session started by a task, review or escalation brief (Rules 7 and 9) takes the role in that brief and skips the rest of this rule. Every other session is the **main thread**: it picks tasks and starts agents for them, and never builds a task itself, even when its own model matches the lane. Any agent and model can be the main thread. Non-task work — capturing an idea, editing docs, answering a question, a tiny change (Rule 7) — stays there.
+2. **Read `TASKS.md`.** If a task is `[~]` and this thread started it, finish it first; if its agent is gone, start a fresh one (Rule 7). If this thread did not start it, ask the owner whether another thread is still on it before you touch it.
 3. **Otherwise take the first `[ ]` task, top to bottom, whose `Needs` are all `[x]` in the task-history archive.** The queue is newest-first, so that is the newest ready task. Rows under **Parked — not blocking** are not in the queue. Read only the archive entries needed to resolve dependencies.
-4. **Owner check.** If it is not yours, **stop before touching code**:
+4. **Owner check.** Look up the task's lane in `SETUP.md`. If this tool can start that agent on that model, go to step 5. If it can't, **stop before touching code**:
    > Next task is `<ID> <title>`, owned by `<ROLE>`. Run it in `<agent>` on `<model>` (`<switch command>`).
 
-   An `OWNER` task is a human task — say so and stop. Exception: a ready task of your own lane further down may run in parallel; say so, then take it.
-5. **Announce** `Starting <ID> <title> as <ROLE>` and mark it `[~]`.
+   An `OWNER` task is a human task — say so and stop. When you stop here, you may take the next ready task whose lane you can start instead; say so first.
+
+   **One task at a time.** Run tasks in parallel only when the owner asks, each in its own worktree (`isolation: "worktree"` in T3 Code), so checks and review commits never mix. Bring a task's commits back to this branch before you flag it done.
+5. **Announce** `Starting <ID> <title> as <ROLE> in a fresh agent`, mark it `[~]`, and delegate it (Rule 7).
 
 ### Rule 2 — Stay in your lane
 
@@ -65,6 +68,7 @@ The interview asks, per role: the agent, the model ID, the effort, the switch co
 - UI needs data, an endpoint, a field, or a BACKEND fix → add a line to [`docs/4-contract-requests.md`](docs/4-contract-requests.md), mock/continue, and let BACKEND clear it before its next task. Do not build the BACKEND side yourself.
 - BACKEND needs a visual, copy, or interaction change → queue it as a `UI` task. Do not edit UI files.
 - Work that belongs to an extra role → queue it as that role's task. If the role does not exist yet, Rule 0 sets it up first.
+- "Queue it" is the main thread's job. A builder's agent never edits `TASKS.md`; it reports the work and the main thread adds the row.
 - A task that crosses lanes is split before it starts: BACKEND contract first, then the UI task with `Needs:` pointing at it.
 
 ### Rule 3 — Plans are grilled, then become tasks before code
@@ -76,18 +80,19 @@ A doc in `docs/` is a spec, not a work order.
   1. Check the plan has a `**Grilled:**` date. If not, grill it first.
   2. Check `TASKS.md` has a task for every plan item you'll touch.
   3. If not, add them — one lane per task, with `Needs` and `Done when`, at the top of **Now** — **before writing code**. A mixed item becomes a BACKEND task plus a UI task.
-  4. Only then run the pre-flight and start.
+  4. If the new tasks serve the **Milestone**, offer the owner the `/goal` command from step 6 of [`change-direction`](.claude/skills/change-direction/SKILL.md) once. Don't wait for an answer.
+  5. Only then run the pre-flight and start.
 
 A plan stays `**Status:** reviewed` until all its tasks are `[x]`; then mark it `done` (and archive it unless it's evergreen).
 
 ### Rule 4 — Flag done so the next task can start
 
-Done means the task's **Done when** is true (tests pass, flow verified, evidence linked from Recent activity) and, for a task Rule 9 covers, a fresh review returned `pass`. Then, in the same session:
+Done means the task's **Done when** is true (tests pass, flow verified, evidence linked from Recent activity) and, for a task Rule 9 covers, a fresh review returned `pass`. Then the main thread, in the same session:
 
 1. `[~]` → `[x]`, append `— done YYYY-MM-DD`, and move the whole row to **Completed tasks** in the current [task-history archive](docs/9-archive/tasks/README.md).
 2. Add one short line to **Recent activity**: `YYYY-MM-DD <ID> <LANE>: <outcome>; <detail doc or commit>`. Reports and measurements belong in the linked doc, not nested activity bullets.
 3. Enforce the **24 KB / 250 lines** active-file limit by moving the oldest eligible activity to the archive. Never move open, in-progress, blocked, or parked rows; a `BACKUP: pass` awaiting REVIEW stays active. Archive files rotate at **128 KB**.
-4. Run Rule 1 again. Yours → continue. Other lane → stop with the handoff message.
+4. Run Rule 1 again. The next task gets a new agent, even in the same lane.
 
 Never mark `[x]` if checks fail or a required review has not passed. Blocked outside your lane → `[!]` with the reason and stop.
 
@@ -107,6 +112,7 @@ A new idea, request, or complaint from the owner goes into [`docs/1-ideas/`](doc
   | `new direction` | The owner wants a different milestone: run the [`change-direction`](.claude/skills/change-direction/SKILL.md) skill first (Rule 8). |
 
 - **Never block.** If the owner says "just build it" without choosing, the verdict is `milestone`. The owner can `drop` an idea at any time.
+- **A tiny change is not an idea.** The main thread makes it directly (Rule 7), with no idea file.
 - **Skip the question** for a fix to work already in `TASKS.md`, and while the **Milestone** is empty (`—`). Then triage as before: the owner or BACKEND sets `build`, `park`, or `drop`.
 - An idea never jumps straight to code.
 
@@ -142,9 +148,44 @@ description: "What it does. Use when the user asks for X, Y, or Z."
 Instructions.
 ```
 
-### Rule 7 — Delegate inside the session
+### Rule 7 — Every task starts in a fresh agent
 
-When a task needs another role's agent or model, look it up in `SETUP.md` and delegate it inside the current session with the tool's own delegation (a subagent, a delegate task, or a worker) so the brief, the work and the evidence stay together, and say so in the reply ("delegated inside this session/thread"). Before you hand off, check what the harness can spawn; hand off only when that role's agent or model is not reachable, and name the missing piece. Open a separate session, thread or worktree only when the owner asks for one; if you replace one, say the old one is closed. A delegated task keeps its owner lane — the delegating agent does not edit the other lane's files — and the delegation is recorded in `TASKS.md` Recent activity.
+Each task in `TASKS.md` is built by a new agent that knows only its brief, never by continuing the main thread. Old chat then can't steer the work, and the main thread stays short.
+
+T3 Code runs other agents inside it, so check your tools, not your name: **if you can reach a `delegate_task` tool, you are in T3 Code**, even when you are Claude Code, opencode or Codex. The tool is often hidden, so search before you say you don't have it:
+
+- **opencode:** inside `execute`, run `tools.search({ query: "delegate_task" })`, then call the path it returns, such as `tools["t3-code-…"].delegate_task({ … })`.
+- **Claude Code:** `ToolSearch` with `delegate_task`.
+
+`delegate_task` reaches every agent T3 Code has, so opencode can start Claude Code with it, and the other way round. A row is out of reach only after `orchestrator_capabilities` (found the same way) does not list it.
+
+| Tool | Start the task with |
+|---|---|
+| **T3 Code** (you can reach `delegate_task`) | `delegate_task`, never your own sub-agent feature, set to the agent, model and effort in the lane's `SETUP.md` row |
+| **Any other tool** | its own sub-agent feature, using the role's sub-agent file: `.claude/agents/<role>.md` in Claude Code, `.opencode/agents/<role>.md` in opencode |
+
+- **Outside T3 Code, the model must be set in that file.** A sub-agent with no model set runs on the main thread's model, so a BACKEND task would silently run on the frontier one. The file holds the full model ID from `SETUP.md`; an example is there. `SETUP.md` wins if they differ. No file for the role → create it before the task starts.
+- **Every role runs on its own row.** That includes REVIEW, BACKUP and ESCALATE: a review on the builder's model does not count unless `SETUP.md` says so. The **Agent** column matters too: "Claude Code" means Claude Code, not the same model through opencode. Never swap in another agent or model, even to keep the queue moving or with a note about it; if the row can't be reached, hand off.
+- **Check the model.** Every agent reports the model it ran on. If it is not the one in `SETUP.md`, a builder's work goes to the owner before review, and a verdict is thrown away and asked for again.
+- **Fresh means empty.** One new agent per task. Never a fork or any mode that copies the main thread's history, and never an agent left over from another task. The same agent may continue only to fix review findings on its own task.
+- **The brief carries everything.** If a decision from the chat matters, write it into the task row, plan or feature doc first, then point the brief at it.
+- **The builder** edits its lane's files, runs the checks, commits (Rule 9), and reports back. **The main thread** writes the brief, keeps `TASKS.md` and the archive, runs the review loop, and says in the reply which agent and model did the work. It never edits a lane's files itself, except for a tiny change.
+- **Keep the main thread light.** It does not reread the builder's code or rerun its checks; the review does that. For a task with no review, it checks only the **Done when**. When the thread gets long, start a new one between tasks, with nothing at `[~]`: `TASKS.md` and `docs/` hold the state.
+- **Tiny changes stay in the main thread.** When the owner asks in chat for a wording change or a small visual tweak ("make this button blue"), the main thread makes it directly: no task row, no fresh agent, no review. It is not tiny if it changes logic, data, config or a dependency, touches anything Rule 9 always reviews, or needs a design decision; add a task row for those. Work that already has a row always gets a fresh agent, however small.
+- **Stays in the main thread:** the setup interview, ideas, grilling, changing direction, splitting a plan into tasks, and docs edits with no task row.
+- **Delegate inside the current session.** Open a separate session, thread or worktree only when the owner asks for one; if you replace one, say the old one is closed.
+- **Can't start the agent?** Check what the tool can spawn first. If the lane's agent or model is out of reach, hand off (Rule 1 step 4) and name the missing piece. If the tool has no sub-agents at all, give the owner the brief to paste into a new session. Never fall back to building in the main thread.
+
+```text
+You are <ROLE> for task <ID>. This brief is your whole job: skip Rule 1, take no other task, start no other agents.
+
+Task row: <paste the row, with its Done when>
+Read: AGENTS.md, <plan or feature doc>
+Edit only your lane's files (Rule 2). Run the checks under "Common commands" until they are green. If Rule 9 covers the task, commit it locally (Rule 9 step 2). Never push.
+Do not edit TASKS.md or the task-history archive.
+Report: the model you ran on, commits, checks run and their results, anything not done, and work for another lane.
+Keep the report under 15 lines. No code and no full logs; give file paths and commits instead.
+```
 
 ### Rule 8 — One milestone, changed on purpose
 
@@ -158,9 +199,9 @@ The **Now** block at the top of [`TASKS.md`](TASKS.md) names one **Milestone** a
 
 The session that builds a task never approves it. What blocks, the evidence it needs, and the reviewer brief are in [`docs/5-review.md`](docs/5-review.md). The REVIEW, BACKUP and ESCALATE rows are in [`SETUP.md`](SETUP.md).
 
-**Which tasks.** Every task that changes code, config, a migration, or a build. Skip it for docs-only work, a copy, spacing, or timing tweak, content the owner reads before it ships, and `OWNER` tasks. Anything that touches sign-in, user data, payments, secrets, migrations, or deploy is always reviewed, however small.
+**Which tasks.** Every task that changes code, config, a migration, or a build. Skip it for docs-only work, a copy, spacing, or timing tweak, content the owner reads before it ships, a tiny change (Rule 7), and `OWNER` tasks. Anything that touches sign-in, user data, payments, secrets, migrations, or deploy is always reviewed, however small.
 
-**The loop.** The task stays `[~]` until it ends.
+**The loop.** The task stays `[~]` until it ends. The builder's agent does steps 1 and 2; the main thread runs the rest.
 
 1. **Build,** then run the checks under "Common commands" until they are green.
 2. **Commit locally:** this task's files only, staged by path, message starting with the task ID. Leave `TASKS.md` and the task-history archive out, so the diff carries no account from the builder. Never push.
