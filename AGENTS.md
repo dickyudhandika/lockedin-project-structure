@@ -22,6 +22,7 @@ Project context for coding agents (Claude Code, opencode, etc.). Read this first
   - `docs/2-plans/` — build scopes and plans.
   - `docs/3-features.md` — feature catalog (high level); detail per feature in `docs/3-features/<feature>/`.
   - `docs/5-review.md` — what blocks a task in review, and the reviewer brief (Rule 9).
+  - `docs/6-template-updates.md` — how this project takes an upstream template release, its file treatment and migrations. The project's current version is in `.template-upstream.json`.
 - `.claude/skills/` — project skills, one folder each; read by Claude Code and opencode (Rule 6).
 
 ## Lanes — the frontier model builds UI, the cheap model builds the backend
@@ -128,6 +129,7 @@ A skill is an optional how-to an agent loads on demand. It is not a rule: anythi
 | [`grilling`](.claude/skills/grilling/SKILL.md) | vendored, [`mattpocock/skills`](https://github.com/mattpocock/skills) `skills/productivity/grilling` | Every plan before `reviewed` (Rule 3) and every setup interview (Rule 0). Any agent, any role. |
 | [`grill-me`](.claude/skills/grill-me/SKILL.md) | vendored, [`mattpocock/skills`](https://github.com/mattpocock/skills) `skills/productivity/grill-me` | The owner's `/grill-me` command; it only calls `grilling`. |
 | [`change-direction`](.claude/skills/change-direction/SKILL.md) | this template | Every change of the **Milestone** or **Aim** in `TASKS.md`, and moving a project off the older phase layout (Rule 8). Any agent, any role; the owner answers. |
+| [`update-template`](.claude/skills/update-template/SKILL.md) | this template | Every upstream template update. One project, one branch, one release migration; stop at conflicts. Any agent, any role; the owner approves the diff. |
 
 ```md
 ---

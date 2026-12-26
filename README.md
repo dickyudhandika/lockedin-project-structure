@@ -137,7 +137,8 @@ Start with `OWNER1` in `TASKS.md`, then `BACKEND1` to scaffold the stack. Every 
 - **One milestone**: the **Now** block at the top of `TASKS.md` names the milestone and its aim, one yes-or-no sentence with a date, and the rows that reach it sit right under it, with no phases. `docs/0-strategy.md` keeps the dateless **Roadmap** the milestone comes from, and `change-direction` moves it on purpose.
 - **Grilled plans**: a plan is `draft` until a grilling session gives it a `Grilled` date.
 - **Fresh review**: `docs/5-review.md` names the five things that block a task and the evidence each needs; your project rules in `docs/0-strategy.md` plug into it.
-- **Skills**: `.claude/skills/` ships `grilling`, `grill-me`, and `change-direction`; one folder per skill, read by every agent.
+- **Skills**: `.claude/skills/` ships `grilling`, `grill-me`, `change-direction`, and `update-template`; one folder per skill, read by every agent.
+- **Template updates**: `.template-upstream.json` records a project's version, `.template-manifest.json` declares file treatment, and `docs/6-template-updates.md` plus the `update-template` skill apply one release on its own branch.
 - **Naming conventions**: one format for tasks, files, CSS, API paths, tables, env vars, and JSON keys.
 - **Delegation inside the session**: when a task needs another role's model, the agent delegates in place instead of opening a new session.
 
@@ -151,7 +152,9 @@ TASKS.md               # Now (milestone + aim), open rows, Parked, bounded Recen
 README.md              # replace with the project's own
 ADOPTION.md            # how to adopt this structure; template-only, delete after
 .gitignore
-.claude/skills/        # project skills, one folder each; ships grilling, grill-me, change-direction
+.template-upstream.json # this project's template version
+.template-manifest.json # latest release and each path's treatment
+.claude/skills/        # project skills, one folder each; ships grilling, grill-me, change-direction, update-template
 docs/
   1-ideas/               # raw ideas, I##-slug.md   (README + _template)
   2-plans/               # build scopes             (_template)
@@ -162,6 +165,7 @@ docs/
   3-features.md          # catalog, one short entry per feature
   4-contract-requests.md # UI → BACKEND asks
   5-review.md            # what blocks a task, reviewer brief, verdict format
+  6-template-updates.md  # upstream releases, file treatment, migrations
   README.md              # how docs work + conventions
 ```
 
@@ -186,7 +190,7 @@ The full text is in [`AGENTS.md`](AGENTS.md).
 
 - **Start here**: [`docs/README.md`](docs/README.md) · [`docs/0-strategy.md`](docs/0-strategy.md) · [`docs/3-features.md`](docs/3-features.md) · [`docs/5-review.md`](docs/5-review.md)
 - **Process**: [`AGENTS.md`](AGENTS.md) · [`SETUP.md`](SETUP.md) · [`TASKS.md`](TASKS.md) · [`ADOPTION.md`](ADOPTION.md)
-- **Skills**: [`grilling`](.claude/skills/grilling/SKILL.md) · [`grill-me`](.claude/skills/grill-me/SKILL.md) · [`change-direction`](.claude/skills/change-direction/SKILL.md)
+- **Skills**: [`grilling`](.claude/skills/grilling/SKILL.md) · [`grill-me`](.claude/skills/grill-me/SKILL.md) · [`change-direction`](.claude/skills/change-direction/SKILL.md) · [`update-template`](.claude/skills/update-template/SKILL.md)
 
 ## Customising
 

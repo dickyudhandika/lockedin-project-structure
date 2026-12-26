@@ -41,6 +41,7 @@ _none_
 ## Recent activity
 
 - 2026-12-13 SETUP OWNER: Added size-based task history: 24 KB / 250 lines active, 128 KB archives. Owner waived Rule 0 for this template-only edit; `SETUP.md` remains unfilled for adopting projects.
+- 2026-12-13 SETUP OWNER: Set template 1.1.0 with a version pointer, manifest, `update-template` skill and release migrations; details in `docs/6-template-updates.md`.
 
 ## History
 

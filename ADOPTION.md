@@ -133,10 +133,13 @@ To move one, in one commit:
 
 ### Before bounded task history
 
-1. Copy `docs/9-archive/tasks/README.md` and update the queue, close, direction, and review rules in `AGENTS.md` from the current template.
+The full release procedure is in `docs/6-template-updates.md` and the `update-template` skill. In short:
+
+1. Copy `docs/9-archive/tasks/README.md`, the update contract, and the update skill; update the queue, close, direction, and review rules in `AGENTS.md` from the current template.
 2. Move every completed row from `TASKS.md` into `docs/9-archive/tasks/001.md` under **Completed tasks**. Preserve the rows and any useful headings; delete nothing.
 3. Replace **Done** and **Log** with **Recent activity** and **History**. Keep only activity that fits the 24 KB / 250-line active-file limit, and move the rest into `001.md` under **Activity**. A `BACKUP: pass` awaiting REVIEW stays active.
 4. Rotate subsequent archives by size at 128 KB, not by month. An archived `[x]` task satisfies every `Needs` reference to its ID.
+5. Copy `docs/6-template-updates.md`, `.template-manifest.json`, `.claude/skills/update-template/`, and `.template-upstream.json` with `"version": "1.1.0"`.
 
 ## Both paths end here
 
@@ -151,6 +154,7 @@ To move one, in one commit:
 [ ] TASKS.md has a Now block (Milestone and Aim, or — until the first change-direction run) and no ## Phase headings
 [ ] TASKS.md has bounded Recent activity, no Done section, and a link to docs/9-archive/tasks/
 [ ] completed rows are archived and TASKS.md is below 24 KB and 250 lines, unless open work alone exceeds the limit
+[ ] .template-upstream.json names the installed template version, and the update-template skill is available
 [ ] docs/0-strategy.md has a dateless Roadmap and no Now line
 [ ] the first ready row in TASKS.md is real work, not a placeholder
 [ ] docs/3-features.md matches what actually ships
